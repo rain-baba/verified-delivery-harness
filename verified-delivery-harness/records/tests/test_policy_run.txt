@@ -1,3 +1,0 @@
-# pytest output, run on 2026-12-19 when this repository was assembled (python -m pytest -q test_policy.py)
-....................                                                     [100%]
-20 passed in 0.04s
