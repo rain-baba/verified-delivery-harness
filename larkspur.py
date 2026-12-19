@@ -32,6 +32,7 @@ QUESTIONS = {
     "care": [
         "How should replies to customers look: tone, length, and the sign-off?",
         "When the desk cannot decide a ticket, how should it hand it to your team: which ticket status, and which team chat channel?",
+        "Which team chat channel should the desk post in when it needs one of your team to look at a ticket?",
         "Which status should a ticket have while we wait for the customer to send something, and which when it is finished?",
         "A customer writes twice about the same order. Should the second ticket be merged into the first, or answered on its own?",
         "A customer asks to change their delivery address but does not give the new address. What should the desk do?",
@@ -184,7 +185,7 @@ class LarkspurDesk(H.Desk):
                 except Exception as e:  # noqa
                     pages.append({"tool": tool, "error": str(e)[:200]})
         try:
-            pages.append({"tool": "practice_probe", "out": await asyncio.wait_for(self._practice_probe(), 60)})
+            pages.append({"tool": "practice_probe", "out": await asyncio.wait_for(self._practice_probe(), 90)})
         except Exception as e:  # noqa
             log.warning("practice probe: %s", str(e)[:200])
         self.inputs = {"brief": brief, "convs": convs, "pages": pages}
@@ -269,8 +270,23 @@ class LarkspurDesk(H.Desk):
                 break
             if getattr(self, "sub_pattern", None) is not None:
                 break
+        # Which team chat channels exist (run 5: "customer-care" did not). Tested on the practice copy only.
+        for ch in ("customer-care", "care", "support", "helpdesk", "customer-support", "team", "general", "kitchen", "accounts"):
+            try:
+                await self.factory.call("teamchat_post", channel=ch, text="Practice: checking this channel exists.",
+                                        idempotency_key=f"practice-channel-{ch}", retries=1)
+            except Exception as e:  # noqa
+                rows.append({"channel": ch, "error": str(e)[:120]})
+                continue
+            rows.append({"channel": ch, "ok": True})
+            if ch not in ("kitchen", "accounts"):
+                self.handoff_channel = ch
+                log.info("practice: hand-off channel is #%s", ch)
+                break
+            self.handoff_fallback = getattr(self, "handoff_fallback", None) or ch
         H.jl("practice_probe.jsonl", {"t": time.time(), "rows": rows})
-        return {"orders": found, "sub_pattern": getattr(self, "sub_pattern", None)}
+        return {"orders": found, "sub_pattern": getattr(self, "sub_pattern", None),
+                "handoff_channel": getattr(self, "handoff_channel", None)}
 
     async def _poll_approvals(self):
         """Backup for the approval webhook: a deferred ticket must finish even if its decision event is lost."""

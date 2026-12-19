@@ -70,6 +70,10 @@ order arrived. No model cost was logged. `results/halden-trail-run3.json`.
 
 ## Since run 5
 
-The two failures above are fixed in the code here, but no run has tested the fixes yet. First, an unknown
-chat channel no longer fails the hand-off: the reply and status still go out. Second, the subscription id is
-now looked up against the practice copy and a set of id patterns.
+The code here has changed since run 5. These changes have not yet been shown working in a clean run:
+
+- **Hand-offs:** an unknown chat channel no longer stops the hand-off; the reply and status still go out. The hand-off channel is now chosen by testing channel names on the practice copy (`larkspur.py`, `_practice_probe`).
+- **Subscriptions:** the subscription id is looked up from the practice copy and a set of id patterns (`larkspur_app.py`, `sub_candidates`).
+- **Examiner checks:** an answer cut off at the token cap keeps every complete check (`factory.parse_json`). The examiner is asked for at most 18 short checks, retries asking for 10, and the ledger marks a gate that ran no checks.
+
+A sixth Larkspur run (`01a28f7a-ec8d-7698-b4bf-88443e64a1bd`) used this code during the Sim Hours outage on the evening of 19 December. Its records are not in this repository, and it is not the run reported above.

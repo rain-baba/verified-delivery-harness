@@ -19,6 +19,7 @@ Each claim names the file that backs it. Figures come from `tools/make_records.p
 | Model spend for run 5 was $0.011789 for 5 calls; no model runs per ticket | `results/larkspur-run5.json` |
 | Money moves once: idempotency key per action and ticket, payment recorded before the reply, duplicate approval events ignored | `larkspur_app.py` (`pay`, `on_webhook`) |
 | 21 tests pass: 20 for the Halden policy and one end-to-end pipeline test | `records/tests/test_run.txt` |
+| Discovery in run 5 asked 36 questions and all 36 were answered; run 4 asked 28 | `conversations/larkspur-run5-01a28f4f.jsonl`, `conversations/larkspur-run4-01a28e7c.jsonl`, `ledger/larkspur-box-desk.jsonl` (stage `discover`) |
 
 ## Known gaps
 
@@ -45,9 +46,6 @@ Each claim names the file that backs it. Figures come from `tools/make_records.p
 10. **Halden Trail had no mold, product repository, examiner or gate.** Those were built for Larkspur. The
     Halden gaps from the interim stand: out-of-stock errors, the "$0.00 will be refunded" reply on repeats,
     and model calls not logged.
-11. **Conversations of run 4 and run 5 share one file** (`conversations/larkspur-box-desk-larkspur-order-1.jsonl`),
-    because both orders had the same order id. Run 5's answers are the last 36 lines.
-
 ## Note to a client
 
 What you can rely on: every rule the desk follows is written in a mold you can read, with the person who said

@@ -256,7 +256,7 @@ class LarkspurApp:
 
     async def to_person(self, desk, tid, why, body="Thanks for letting us know. Someone from our team will look at this today and get back to you."):
         # The team chat post is a courtesy: an unknown channel must never stop the customer's reply and the status.
-        ch = self.config.get("person_channel")
+        ch = getattr(desk, "handoff_channel", None) or self.config.get("person_channel")
         if ch and not getattr(desk, "bad_channels", set()).__contains__(ch):
             try:
                 await desk.app.call("teamchat_post", channel=ch, text=f"Ticket {tid} needs a person: {why}",

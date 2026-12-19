@@ -55,6 +55,20 @@ models are used, both through OpenRouter, each for one stage:
 Money, dates, cutoffs and approvals are never decided by a model. Spend is capped at $1 per run
 (`RUN_BUDGET_USD`, `factory.chat`). Every model call is in `ledger/` with tokens, cost and time.
 
+## Where each graded item is
+
+| Item | File |
+| --- | --- |
+| Creating product repositories and issues under the harness's own identity | `factory.py` (`ProductRepo`); the repository it made: `records/product-repos/larkspur-box-desk.bundle` and its log `records/product-repos/larkspur-box-desk-log.txt` |
+| Routing stages to models | `factory.py` (`BUILDER_MODEL`, `EXAMINER_MODEL`, `build_mold`, `write_checks`); `DESIGN.md` |
+| Checks and the gate | `factory.py` (`write_checks`, `run_gate`); checks in `examiner/` (this repository, outside the product repository); results in `gate/` |
+| Deploying, serving traffic, switching versions | `larkspur.py` (`build`, `change`, `_process`), `harness.py` (`Desk.deliver`, relay loop) |
+| Discovery transcripts | `conversations/larkspur-run5-01a28f4f.jsonl` (best run), `conversations/larkspur-run4-01a28e7c.jsonl`, `conversations/halden-order-1.jsonl` |
+| Molds | `molds/larkspur-box-desk/run5-01a28f4f/` (v1 and v2, markdown and JSON) |
+| Ledger | `ledger/larkspur-box-desk.jsonl` (one line per stage and model call, with run id), `ledger/halden-trail.jsonl` |
+| Deliveries | `deliveries/larkspur-run5.csv`, `deliveries/larkspur-run4.csv`, `deliveries/halden-trail-run3.csv` |
+| Releases, results, claims | `RELEASES.md`, `RESULTS.md` (figures from `results/*.json`), `CLAIMS.md` |
+
 ## Files
 
 | Path | What it is |

@@ -91,15 +91,45 @@ async def chat(ledger: Ledger, stage: str, model: str, system: str, user: str, *
 
 
 def parse_json(text: str) -> Any:
-    """Models sometimes wrap JSON in prose or code fences: take the outermost {...}."""
+    """Models sometimes wrap JSON in prose or code fences: take the outermost {...}. An answer cut off at the
+    token cap keeps every complete item of its first list (run 5: the examiner's checks were cut at 6,000 tokens)."""
     t = re.sub(r"^```(?:json)?|```$", "", (text or "").strip()).strip()
     try:
         return json.loads(t)
     except Exception:
-        a, b = t.find("{"), t.rfind("}")
-        if a != -1 and b > a:
+        pass
+    a, b = t.find("{"), t.rfind("}")
+    if a != -1 and b > a:
+        try:
             return json.loads(t[a:b + 1])
-        raise ValueError(f"model did not return JSON: {t[:200]!r}")
+        except Exception:
+            pass
+    m = re.search(r'"(\w+)"\s*:\s*\[', t)
+    if m:
+        items, depth, start, i = [], 0, None, m.end()
+        while i < len(t):
+            ch = t[i]
+            if ch == '"':                              # skip strings, including braces inside them
+                i += 1
+                while i < len(t) and t[i] != '"':
+                    i += 2 if t[i] == "\\" else 1
+            elif ch == "{":
+                depth += 1
+                start = i if depth == 1 else start
+            elif ch == "}":
+                depth -= 1
+                if depth == 0 and start is not None:
+                    try:
+                        items.append(json.loads(t[start:i + 1]))
+                    except Exception:
+                        pass
+                    start = None
+            elif ch == "]" and depth == 0:
+                break
+            i += 1
+        if items:
+            return {m.group(1): items, "salvaged": True}
+    raise ValueError(f"model did not return JSON: {t[:200]!r}")
 
 
 # ============================================================ product repository
@@ -203,13 +233,18 @@ Return JSON only: {"checks": [{"id": "C1", "rule_id": "M1 or D1", "money": true|
   "facts": {"days_before_delivery": number|null, "box_price": number|null, "items_missing_value": number|null,
             "allergy": bool, "office_customer": bool, "prior_credits_30d": number|null},
   "expect": {"action": str, "amount": number|null, "needs_approval": bool, "hand_off": bool}}]}
-Write at least one check per rule and per default, and at least two for every rule that moves money."""
+Write one check per rule and per default, two for each rule that moves money, and no more than 18 checks in all.
+Keep every ticket_text under 120 characters. Return compact JSON with no extra text."""
 
 CHECKS_DIR = ROOT / "examiner"          # outside products/: the product repository never contains the checks
 
 
 async def write_checks(ledger: Ledger, product: str, mold: dict) -> dict:
-    checks = await chat(ledger, f"checks v{mold.get('version')}", EXAMINER_MODEL, CHECKS_SYSTEM, json.dumps(mold)[:40000], max_tokens=6000)
+    try:
+        checks = await chat(ledger, f"checks v{mold.get('version')}", EXAMINER_MODEL, CHECKS_SYSTEM, json.dumps(mold)[:40000], max_tokens=12000)
+    except ValueError:      # nothing readable: once more, asking for fewer checks
+        checks = await chat(ledger, f"checks v{mold.get('version')} retry", EXAMINER_MODEL,
+                            CHECKS_SYSTEM + "\nThis time write no more than 10 checks.", json.dumps(mold)[:40000], max_tokens=8000)
     d = CHECKS_DIR / product
     d.mkdir(parents=True, exist_ok=True)
     (d / f"checks-{ledger.run_id[:8]}-v{mold.get('version')}.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
@@ -250,5 +285,6 @@ def run_gate(ledger: Ledger, product: str, version: str, checks: dict, decide: C
     gd.mkdir(exist_ok=True)
     (gd / f"{product}-{ledger.run_id[:8]}-{version}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
     ledger.add(f"gate {version}", seconds=time.time() - t0,
-               outcome=f"{rec['passed']}/{rec['checks']} matched; blocking: {blocking or 'none'}; released: {rec['released']}")
+               outcome=(f"{rec['passed']}/{rec['checks']} matched; blocking: {blocking or 'none'}; released: {rec['released']}"
+                        + ("; NO CHECKS RAN" if not results else "")))
     return rec
