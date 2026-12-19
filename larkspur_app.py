@@ -237,9 +237,25 @@ class LarkspurApp:
         return {"action": act, "amount": amt / 100, "needs_approval": self.needs_approval(amt, kind), "rules": [kind]}
 
     def decide_check(self, check: dict) -> dict:
-        """Adapter for the examiner's checks (written from the mold; the examiner never sees this code)."""
+        """Adapter for the examiner's checks (written from the mold; the examiner never sees this code). It answers
+        what the live desk would do for that ticket kind, using the same rules as handle()."""
         f = dict(check.get("facts") or {})
-        kind = {"missing": "missing", "spoiled": "spoiled"}.get(str(check.get("ticket_kind")), "other")
+        tk, text0 = str(check.get("ticket_kind") or ""), str(check.get("ticket_text") or "")
+        none = {"amount": 0, "needs_approval": False}
+        if re.search(r"approval\b.*\b(rejected|declined)|(rejected|declined)\b.*\bapproval", text0, re.I):
+            # on_webhook: a rejected approval moves no money, tells the customer, and leaves the ticket with a person
+            return dict(none, action="refuse", hand_off=True, rules=["approval rejected: no money, a person follows up"])
+        if tk in ("skip", "pause", "swap", "address") and re.search(r"no subscription", text0, re.I):
+            return dict(none, action="hand_off", rules=[f"{tk}: no subscription found"])   # box_change -> to_person
+        if tk == "swap":
+            return dict(none, action="refuse" if f.get("allergy") else "swap", rules=["allergen swap" if f.get("allergy") else "swap"])
+        if tk in ("skip", "pause"):
+            return dict(none, action=tk, rules=[tk])
+        if tk == "address":
+            return dict(none, action="ask" if not self.find_address(text0) else "address", rules=["address"])
+        if re.search(r"\btwo tickets|same order|merge", text0, re.I) and tk != "missing":
+            return dict(none, action="merge", rules=["merge"])
+        kind = {"missing": "missing", "spoiled": "spoiled"}.get(tk, "other")
         v = f.get("items_missing_value") or f.get("box_price") or 0
         text = str(check.get("ticket_text") or "")
         return self.decide(kind, {"amount_c": cents(v) if v else 0, "photo": "photo" in text.lower() and "no photo" not in text.lower(),

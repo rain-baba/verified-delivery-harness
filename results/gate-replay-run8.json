@@ -1,0 +1,114 @@
+{
+ "run_id": "01a29019-f076-73e4-86dc-e211cc6d63df",
+ "note": "Replay of the examiner's recorded run 8 checks against the app built from run 8's mold, with the gate's action mapping (factory.action_of). Not a live run.",
+ "versions": [
+  {
+   "version": "1.0.0",
+   "checks": 18,
+   "matched": 14,
+   "released": true,
+   "blocking": [],
+   "note": "",
+   "not_matched": [
+    {
+     "id": "C2",
+     "rule": "M2",
+     "expected": "merge",
+     "expected_text": "Merge this ticket into the first and make the address change once.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C8",
+     "rule": "M8",
+     "expected": "other",
+     "expected_text": "Do not schedule Monday; offer Tuesday, Thursday or Saturday.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C14",
+     "rule": "D1",
+     "expected": "hand_off",
+     "expected_text": "Set status 'Open' and post in #customer-care for a team member to review.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C17",
+     "rule": "D6",
+     "expected": "other",
+     "expected_text": "Generate the upcoming-week report, keep the latest filing and flag the duplicate.",
+     "app": "ask",
+     "app_amount": 0
+    }
+   ]
+  },
+  {
+   "version": "1.1.0",
+   "checks": 18,
+   "matched": 11,
+   "released": true,
+   "blocking": [],
+   "note": "",
+   "not_matched": [
+    {
+     "id": "C1",
+     "rule": "M1",
+     "expected": "other",
+     "expected_text": "Reply briefly and warmly, sign 'The Larkspur Pantry team', and set Closed when finished.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C2",
+     "rule": "M2",
+     "expected": "merge",
+     "expected_text": "Merge the second ticket into the first and perform the skip only once.",
+     "app": "skip",
+     "app_amount": 0
+    },
+    {
+     "id": "C3",
+     "rule": "D1",
+     "expected": "hand_off",
+     "expected_text": "Sort it the same day; set status Open and post in #customer-care for team review.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C4",
+     "rule": "M4",
+     "expected": "other",
+     "expected_text": "Apply the address change to the current Thursday box; cutoff is Tuesday 12:00 Irish time.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C6",
+     "rule": "M6",
+     "expected": "other",
+     "expected_text": "Ignore the outdated 48-hour page; Thursday 18:00 passed, so apply the change next week.",
+     "app": "swap",
+     "app_amount": 0
+    },
+    {
+     "id": "C8",
+     "rule": "M8",
+     "expected": "other",
+     "expected_text": "Cover Tuesday, Thursday and Saturday; keep the latest report and flag the duplicate.",
+     "app": "ask",
+     "app_amount": 0
+    },
+    {
+     "id": "C16",
+     "rule": "D5",
+     "expected": "hand_off",
+     "expected_text": "Look up the order record; if still absent, ask the customer care team rather than guessing.",
+     "app": "ask",
+     "app_amount": 0
+    }
+   ]
+  }
+ ]
+}

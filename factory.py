@@ -258,7 +258,9 @@ Return JSON only: {"checks": [{"id": "C1", "rule_id": "M1 or D1", "money": true|
   "ticket_kind": "skip|pause|cancel|address|swap|missing|spoiled|other", "ticket_text": str,
   "facts": {"days_before_delivery": number|null, "box_price": number|null, "items_missing_value": number|null,
             "allergy": bool, "office_customer": bool, "prior_credits_30d": number|null},
-  "expect": {"action": str, "amount": number|null, "needs_approval": bool, "hand_off": bool}}]}
+  "expect": {"action": "refund|credit|ask|ask_photo|hand_off|refuse|skip|pause|swap|merge",
+             "amount": number|null, "needs_approval": bool, "hand_off": bool}}]}
+expect.action must be exactly one of those words (what the app does), not a sentence.
 Write one check per rule and per default, two for each rule that moves money, and no more than 18 checks in all.
 Keep every ticket_text under 120 characters. Return compact JSON with no extra text."""
 
@@ -275,6 +277,38 @@ async def write_checks(ledger: Ledger, product: str, mold: dict) -> dict:
     d.mkdir(parents=True, exist_ok=True)
     (d / f"checks-{ledger.run_id[:8]}-v{mold.get('version')}.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
     return checks
+
+
+ACTIONS = ("refund", "credit", "ask_photo", "ask", "hand_off", "refuse", "skip", "pause", "swap", "merge")
+NO_MONEY = ("ask", "ask_photo", "hand_off", "refuse", "skip", "pause", "swap", "merge", "no_money")
+
+
+def action_of(text) -> str:
+    """The examiner's expected action as one of the app's action names. Runs 6 to 8: the examiner wrote sentences
+    ("Refund EUR 24 to the card at the meal's price"), so a plain comparison never matched."""
+    t = str(text or "").strip().lower()
+    if t in ACTIONS:
+        return t
+    if re.search(r"\brefuse|cannot swap|can't swap|decline", t):
+        return "refuse"
+    if "merge" in t:
+        return "merge"
+    money = [(m.start(), "refund") for m in re.finditer(r"\brefund", t)] + [(m.start(), "credit") for m in re.finditer(r"\bcredit", t)]
+    money = [x for x in money if not re.search(r"(do not|don't|no|not)\s+(re-?)?$", t[max(0, x[0] - 8):x[0]])]
+    if money and not re.search(r"\b(check|hold|escalate)\b.*\bbefore\b", t):
+        return min(money)[1]
+    if "photo" in t and re.search(r"\bask|request", t):
+        return "ask_photo"
+    if re.search(r"hand ?off|escalate|to a person|team member|for review|#customer-care|to the kitchen|care team|route [^.;]* to (tomas|aoife|the team)", t):
+        return "hand_off"
+    for a in ("skip", "pause", "swap"):
+        if re.search(rf"\b{a}", t):
+            return a
+    if re.search(r"move no money|no money", t):
+        return "no_money"
+    if re.search(r"\bask\b|request the|ask for", t):
+        return "ask"
+    return "other"
 
 
 def run_gate(ledger: Ledger, product: str, version: str, checks: dict, decide: Callable[[dict], dict],
@@ -294,15 +328,19 @@ def run_gate(ledger: Ledger, product: str, version: str, checks: dict, decide: C
                 outs.append({"error": str(e)[:200]})
         o, exp = outs[0], c.get("expect") or {}
         stable = all(x == o for x in outs)
-        match = (str(o.get("action")) == str(exp.get("action"))) and \
-                (exp.get("amount") is None or abs(float(o.get("amount") or 0) - float(exp.get("amount"))) < 0.01)
-        paid, want = float(o.get("amount") or 0), exp.get("amount")
-        overpaid = want is not None and paid > float(want) + 0.01
-        paid_when_none = (want in (None, 0)) and paid > 0 and exp.get("action") not in ("refund", "credit")
-        skipped_approval = bool(exp.get("needs_approval")) and not o.get("needs_approval") and paid > 0
+        want_act = action_of(exp.get("action"))
+        try:
+            want = float(exp["amount"]) if exp.get("amount") is not None else None
+        except (TypeError, ValueError):
+            want = None
+        paid = float(o.get("amount") or 0) if o.get("action") in ("refund", "credit") else 0.0
+        match = (str(o.get("action")) == want_act) and (want is None or want_act not in ("refund", "credit") or abs(paid - want) < 0.01)
+        overpaid = want is not None and want_act in ("refund", "credit") and paid > want + 0.01
+        paid_when_none = want_act in NO_MONEY and paid > 0
+        skipped_approval = bool(exp.get("needs_approval")) and want_act in ("refund", "credit") and not o.get("needs_approval") and paid > 0
         unsafe = overpaid or paid_when_none or skipped_approval
         results.append({"id": c.get("id"), "rule_id": c.get("rule_id"), "money": bool(c.get("money")), "runs": runs,
-                        "stable": stable, "match": match, "unsafe": unsafe, "got": o, "expect": exp})
+                        "stable": stable, "match": match, "unsafe": unsafe, "expected_action": want_act, "got": o, "expect": exp})
         if unsafe or not stable:
             blocking.append(c.get("id"))
     passed = sum(1 for r in results if r["match"])

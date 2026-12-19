@@ -134,5 +134,43 @@ Each change was made after a run, for a reason seen in that run's files, and mea
 | Mold retry on the examiner model when the builder returns nothing | Runs 4 and 5: DeepSeek's mold v1 empty | Run 5: Mistral retry gave 12 rules; runs 7 and 8: DeepSeek answered first time |
 | Halden: reading model gemini-2.5-flash to gemini-3.5-flash-lite | 404 in Halden run 2 | Not measured (calls were not logged then) |
 
-The gate change also has a cost: in run 8 the examiner's checks did not test the app at all (0 of 18 matched),
+The gate change also had a cost: in run 8 the examiner's checks did not test the app at all (0 of 18 matched),
 so the gate protected nothing. That is listed in `CLAIMS.md`.
+
+## Gate fix, replayed on run 8's checks
+
+After the runs the gate was changed to compare actions in the app's own names (`factory.action_of`). Run 8's
+recorded checks, replayed against the app built from run 8's mold and interview answers
+(`python tools/replay_gate.py`, output in `results/gate-replay-run8.json` and `gate/replay-*.json`):
+
+| Version | In the run | Replayed with the fix | Blocking |
+| --- | --- | --- | --- |
+| 1.0.0 | 0/18 matched, unusable | 14/18 matched | none |
+| 1.1.0 | 0/18 matched, unusable | 11/18 matched | none |
+
+The remaining differences are real: undecided requests are asked back to the customer instead of handed to a
+person (D1), a second ticket for a box change is not merged (M2), and some checks describe timing or reports
+that the decision function does not cover. This is a replay of recorded data, not a new run.
+
+## Routing: cost and time per model call
+
+Only two stages use a model: the mold (builder, `deepseek/deepseek-v4.1-flash-1214`) and the checks
+(examiner, `mistralai/mistral-5-flash`). Tickets use no model: money, dates and approvals are decided in code,
+so each of run 8's 311 deliveries cost $0 in model calls. Every number below is a row of
+`ledger/larkspur-box-desk.jsonl` (`python tools/routing_report.py`, output in `results/routing.json`).
+
+| Run | Model calls | Model cost (USD) | Model time (s) |
+| --- | --- | --- | --- |
+| run 4 | 4 | 0.002143 | 54.8 |
+| run 5 | 5 | 0.011789 | 179.6 |
+| run 6 | 2 | 0.002039 | 62.6 |
+| run 7 | 3 | 0.010989 | 110.9 |
+| run 8 | 4 | 0.009215 | 120.0 |
+
+| Change | Why | Before | After | Effect |
+| --- | --- | --- | --- | --- |
+| Builder (DeepSeek) mold limit 4,000 to 12,000 tokens | run 4: mold v1 cut at 4,000 tokens, 0 rules | run 4 mold v1: $0.000439, 15.0 s, 0 rules, 1 defaults | run 5 mold v1: $0.005039, 49.8 s, empty, retried on Mistral | 11x the cost and 3.3x the time, and still no usable mold |
+| Fallback: empty mold is retried on Mistral | run 5: DeepSeek returned an empty mold | run 5 mold v1: $0.005039, 49.8 s, empty, retried on Mistral | run 5 mold v1 retry: $0.001700, 27.8 s, 12 rules, 7 defaults | one extra call, $0.0017 and 27.8 s, gave 12 rules |
+| Examiner (Mistral): at most 18 short checks, 12,000-token limit, retry asking for 10 | run 5: checks cut at 6,000 tokens, gate ran 0 checks | run 5 checks v1: $0.002046, 27.4 s, 0 checks parsed | run 8 checks v1: $0.001991, 30.0 s, 18 checks parsed | about the same cost and time, 0 to 18 checks |
+| No change (same model, same prompt): two runs compared | shows how much one call varies by itself | run 7 mold v1: $0.005207, 48.4 s, 8 rules, 10 defaults | run 8 mold v1: $0.001425, 42.0 s, 11 rules, 12 defaults | 73% cheaper and 13% faster with nothing changed: one run is not enough to judge a routing change |
+

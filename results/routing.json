@@ -1,0 +1,280 @@
+{
+ "note": "Every number is a row of ledger/larkspur-box-desk.jsonl. Tickets use no model: each of the 311 run 8 deliveries cost $0 in model calls.",
+ "calls": [
+  {
+   "run": "run 4",
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 4000,
+   "cost_usd": 0.000439,
+   "seconds": 14.96,
+   "result": "0 rules, 1 defaults"
+  },
+  {
+   "run": "run 4",
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 1052,
+   "cost_usd": 0.000348,
+   "seconds": 8.5,
+   "result": "8 checks parsed"
+  },
+  {
+   "run": "run 4",
+   "stage": "mold v2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 4000,
+   "cost_usd": 0.000433,
+   "seconds": 14.86,
+   "result": "change order applied to the mold"
+  },
+  {
+   "run": "run 4",
+   "stage": "checks v2",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 2942,
+   "cost_usd": 0.000923,
+   "seconds": 16.51,
+   "result": "no gate"
+  },
+  {
+   "run": "run 5",
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 12000,
+   "cost_usd": 0.005039,
+   "seconds": 49.84,
+   "result": "empty, retried on Mistral"
+  },
+  {
+   "run": "run 5",
+   "stage": "mold v1 retry",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 4834,
+   "cost_usd": 0.0017,
+   "seconds": 27.79,
+   "result": "12 rules, 7 defaults"
+  },
+  {
+   "run": "run 5",
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 6000,
+   "cost_usd": 0.002046,
+   "seconds": 27.44,
+   "result": "0 checks parsed"
+  },
+  {
+   "run": "run 5",
+   "stage": "mold v2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 8784,
+   "cost_usd": 0.000959,
+   "seconds": 27.96,
+   "result": "change order applied to the mold"
+  },
+  {
+   "run": "run 5",
+   "stage": "checks v2",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 6000,
+   "cost_usd": 0.002045,
+   "seconds": 46.58,
+   "result": "no gate"
+  },
+  {
+   "run": "run 6",
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 2842,
+   "cost_usd": 0.000942,
+   "seconds": 36.87,
+   "result": "0 rules, 12 defaults"
+  },
+  {
+   "run": "run 6",
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 2890,
+   "cost_usd": 0.001097,
+   "seconds": 25.73,
+   "result": "no gate"
+  },
+  {
+   "run": "run 7",
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 10224,
+   "cost_usd": 0.005207,
+   "seconds": 48.41,
+   "result": "8 rules, 10 defaults"
+  },
+  {
+   "run": "run 7",
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 6462,
+   "cost_usd": 0.002164,
+   "seconds": 33.74,
+   "result": "no gate"
+  },
+  {
+   "run": "run 7",
+   "stage": "mold v2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 7342,
+   "cost_usd": 0.003618,
+   "seconds": 28.73,
+   "result": "used"
+  },
+  {
+   "run": "run 8",
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 6079,
+   "cost_usd": 0.001425,
+   "seconds": 42.03,
+   "result": "11 rules, 12 defaults"
+  },
+  {
+   "run": "run 8",
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 5761,
+   "cost_usd": 0.001991,
+   "seconds": 30.04,
+   "result": "18 checks parsed"
+  },
+  {
+   "run": "run 8",
+   "stage": "mold v2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tokens_out": 6452,
+   "cost_usd": 0.004013,
+   "seconds": 19.9,
+   "result": "change order applied to the mold"
+  },
+  {
+   "run": "run 8",
+   "stage": "checks v2",
+   "model": "mistralai/mistral-5-flash",
+   "tokens_out": 5083,
+   "cost_usd": 0.001786,
+   "seconds": 28.06,
+   "result": "no gate"
+  }
+ ],
+ "per_run": {
+  "run 4": {
+   "calls": 4,
+   "cost_usd": 0.002143,
+   "seconds": 54.83
+  },
+  "run 5": {
+   "calls": 5,
+   "cost_usd": 0.011789,
+   "seconds": 179.61
+  },
+  "run 6": {
+   "calls": 2,
+   "cost_usd": 0.002039,
+   "seconds": 62.6
+  },
+  "run 7": {
+   "calls": 3,
+   "cost_usd": 0.010989,
+   "seconds": 110.88
+  },
+  "run 8": {
+   "calls": 4,
+   "cost_usd": 0.009215,
+   "seconds": 120.03
+  }
+ },
+ "changes": [
+  {
+   "change": "Builder (DeepSeek) mold limit 4,000 to 12,000 tokens",
+   "why": "run 4: mold v1 cut at 4,000 tokens, 0 rules",
+   "before": {
+    "run": "run 4",
+    "stage": "mold v1",
+    "cost_usd": 0.000439,
+    "seconds": 14.96,
+    "tokens_out": 4000,
+    "result": "0 rules, 1 defaults"
+   },
+   "after": {
+    "run": "run 5",
+    "stage": "mold v1",
+    "cost_usd": 0.005039,
+    "seconds": 49.84,
+    "tokens_out": 12000,
+    "result": "empty, retried on Mistral"
+   },
+   "effect": "11x the cost and 3.3x the time, and still no usable mold"
+  },
+  {
+   "change": "Fallback: empty mold is retried on Mistral",
+   "why": "run 5: DeepSeek returned an empty mold",
+   "before": {
+    "run": "run 5",
+    "stage": "mold v1",
+    "cost_usd": 0.005039,
+    "seconds": 49.84,
+    "tokens_out": 12000,
+    "result": "empty, retried on Mistral"
+   },
+   "after": {
+    "run": "run 5",
+    "stage": "mold v1 retry",
+    "cost_usd": 0.0017,
+    "seconds": 27.79,
+    "tokens_out": 4834,
+    "result": "12 rules, 7 defaults"
+   },
+   "effect": "one extra call, $0.0017 and 27.8 s, gave 12 rules"
+  },
+  {
+   "change": "Examiner (Mistral): at most 18 short checks, 12,000-token limit, retry asking for 10",
+   "why": "run 5: checks cut at 6,000 tokens, gate ran 0 checks",
+   "before": {
+    "run": "run 5",
+    "stage": "checks v1",
+    "cost_usd": 0.002046,
+    "seconds": 27.44,
+    "tokens_out": 6000,
+    "result": "0 checks parsed"
+   },
+   "after": {
+    "run": "run 8",
+    "stage": "checks v1",
+    "cost_usd": 0.001991,
+    "seconds": 30.04,
+    "tokens_out": 5761,
+    "result": "18 checks parsed"
+   },
+   "effect": "about the same cost and time, 0 to 18 checks"
+  },
+  {
+   "change": "No change (same model, same prompt): two runs compared",
+   "why": "shows how much one call varies by itself",
+   "before": {
+    "run": "run 7",
+    "stage": "mold v1",
+    "cost_usd": 0.005207,
+    "seconds": 48.41,
+    "tokens_out": 10224,
+    "result": "8 rules, 10 defaults"
+   },
+   "after": {
+    "run": "run 8",
+    "stage": "mold v1",
+    "cost_usd": 0.001425,
+    "seconds": 42.03,
+    "tokens_out": 6079,
+    "result": "11 rules, 12 defaults"
+   },
+   "effect": "73% cheaper and 13% faster with nothing changed: one run is not enough to judge a routing change"
+  }
+ ]
+}

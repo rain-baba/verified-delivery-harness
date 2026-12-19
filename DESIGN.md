@@ -41,6 +41,12 @@ tokens, cost, seconds, outcome and commit.
    than half the cases are treated as unusable: they are recorded in `gate/` with a note and do not block.
    This rule was added after run 7, where 0 of 18 checks matched (the examiner writes its expected action as a
    sentence) and one of them blocked every refund and credit.
+   After the runs, the comparison itself was fixed: `factory.action_of` maps the examiner's answer ("Refund €24
+   to the card", "Move no money and tell the customer it was declined") to the app's action names (refund,
+   credit, ask_photo, ask, hand_off, refuse, skip, pause, swap, merge), and the examiner is asked to answer in
+   those names. `decide_check` answers for the same code paths the live desk uses, including a rejected
+   approval (no money, a person follows up) and a box change with no subscription (to a person). Replayed on
+   run 8's recorded checks: 14 of 18 match for 1.0.0, 11 of 18 for 1.1.0 (`tools/replay_gate.py`).
 6. **release**. `mark_build_complete` with the version and the release commit.
 
 ## Product repository

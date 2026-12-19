@@ -27,11 +27,16 @@ Each claim names the file that backs it. Figures come from `tools/make_records.p
 
 1. **No coding agent.** The box desk code (`larkspur_app.py`) was written by hand. A release is that code plus
    a config built from the mold, committed by the harness. No stage generates code.
-2. **The examiner's checks never tested the app.** In runs 6, 7 and 8, 0 of 14, 18 and 18 checks matched: the
-   examiner writes its expected action as a sentence ("Refund €24 to the card at the meal's price") and the
-   gate compares it with the app's action name. In runs 6 and 7 one such check blocked every payment. Since
-   run 8 such checks are recorded but do not block, so in run 8 the gate protected nothing. The fix is to
-   make the examiner answer in the app's action names, or to map its sentences to them; not done.
+2. **The examiner's checks did not test the app during the runs.** In runs 6, 7 and 8, 0 of 14, 18 and 18
+   checks matched: the examiner writes its expected action as a sentence ("Refund €24 to the card at the meal's
+   price") and the gate compared it with the app's action name. In runs 6 and 7 one such check blocked every
+   payment; in run 8 they were recorded but did not block, so in run 8 the gate protected nothing.
+   **Fixed after the runs:** the gate now maps the examiner's answer to the app's action names
+   (`factory.action_of`), and the examiner is asked to answer in those names. Replaying run 8's recorded checks
+   against run 8's app (`tools/replay_gate.py`, `results/gate-replay-run8.json`): 14 of 18 match for 1.0.0 and
+   11 of 18 for 1.1.0, none blocking. This is a replay of recorded checks, not a live run; no run used it.
+   The checks that still differ show real gaps: undecided requests are asked back to the customer instead of
+   handed to a person (D1), and a second ticket for a box change is not merged (M2).
 3. **Five wrong cases in run 8**: LK-2, LK-5, LK-6, LK-19 and LK-21 (`records/simhours/run8-debrief.txt`).
    LK-5 and LK-6 are office orders that the desk hands to Tomás because he never gave a rule (default); LK-19
    is an allergy complaint handed to the kitchen; LK-2 was credited €14.00 for a spoiled item; LK-21 was

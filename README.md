@@ -60,8 +60,8 @@ Money, dates, cutoffs and approvals are never decided by a model. Spend is cappe
 | Item | File |
 | --- | --- |
 | Creating product repositories and issues under the harness's own identity | `factory.py` (`ProductRepo`); the repository it made: `records/product-repos/larkspur-box-desk.bundle` and its log `records/product-repos/larkspur-box-desk-log.txt` |
-| Routing stages to models | `factory.py` (`BUILDER_MODEL`, `EXAMINER_MODEL`, `build_mold`, `write_checks`); `DESIGN.md` |
-| Checks and the gate | `factory.py` (`write_checks`, `run_gate`); checks in `examiner/` (this repository, outside the product repository); results in `gate/` |
+| Routing stages to models | `factory.py` (`BUILDER_MODEL`, `EXAMINER_MODEL`, `build_mold`, `write_checks`); `DESIGN.md`; cost and time per call and before/after each routing change in `RESULTS.md` (Routing), `results/routing.json` |
+| Checks and the gate | `factory.py` (`write_checks`, `run_gate`); checks in `examiner/` (this repository, outside the product repository); results in `gate/`; run 8's checks replayed with the action mapping: 14/18 and 11/18 matched (`tools/replay_gate.py`, `RESULTS.md`) |
 | Deploying, serving traffic, switching versions | `larkspur.py` (`build`, `change`, `_process`), `harness.py` (`Desk.deliver`, relay loop) |
 | Discovery transcripts | `conversations/larkspur-run8-01a29019.jsonl` (best run), runs 7, 5 and 4 in the same folder, `conversations/halden-order-1.jsonl` |
 | Molds | `molds/larkspur-box-desk/run8-01a29019/` (best run, v1 and v2, markdown and JSON); one folder per run |
