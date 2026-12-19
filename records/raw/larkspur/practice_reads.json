@@ -1,0 +1,30 @@
+[
+ {
+  "tool": "kitchen_get_cutoffs",
+  "out": {
+   "cutoffs": {
+    "tue": "sun 18:00",
+    "thu": "tue 18:00",
+    "sat": "thu 18:00"
+   },
+   "tz": "Europe/Dublin"
+  }
+ },
+ {
+  "tool": "policy_list",
+  "out": {
+   "pages": [
+    {
+     "id": "allergens",
+     "title": "Allergens",
+     "updated": "2026-02-01"
+    },
+    {
+     "id": "changes",
+     "title": "Changing your box",
+     "updated": "2025-09-14"
+    }
+   ]
+  }
+ }
+]

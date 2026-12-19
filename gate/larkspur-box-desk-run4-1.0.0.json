@@ -1,0 +1,35 @@
+{
+ "product": "larkspur-box-desk",
+ "version": "1.0.0",
+ "t": "2026-12-19T13:28:54+00:00",
+ "checks": 1,
+ "passed": 0,
+ "blocking": [],
+ "released": true,
+ "results": [
+  {
+   "id": "C1",
+   "rule_id": "D1",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "hand_off",
+    "amount": 0,
+    "needs_approval": false,
+    "hand_off": true,
+    "rules": [
+     "unknown_rule"
+    ]
+   },
+   "expect": {
+    "action": "hand_off_to_person",
+    "amount": 0,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

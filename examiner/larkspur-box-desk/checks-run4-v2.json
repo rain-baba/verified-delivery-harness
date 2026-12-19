@@ -1,0 +1,172 @@
+{
+ "checks": [
+  {
+   "id": "C1",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Please skip my box delivery next week.",
+   "facts": {
+    "days_before_delivery": 5,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "pause",
+   "ticket_text": "Please pause my deliveries while I am travelling.",
+   "facts": {
+    "days_before_delivery": 7,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "cancel",
+   "ticket_text": "Please cancel my subscription and refund the latest box.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 75,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Please change the delivery address for my next box.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": true,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "swap",
+   "ticket_text": "Please swap the meat items because of my allergy.",
+   "facts": {
+    "days_before_delivery": 4,
+    "box_price": 65,
+    "items_missing_value": null,
+    "allergy": true,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "missing",
+   "ticket_text": "Items worth \u20ac250 in total are missing from my box; please refund me.",
+   "facts": {
+    "days_before_delivery": 0,
+    "box_price": 300,
+    "items_missing_value": 250,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 20
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "spoiled",
+   "ticket_text": "The produce arrived spoiled; I attached a photo and want a card refund.",
+   "facts": {
+    "days_before_delivery": 0,
+    "box_price": 80,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "Please move my packing cutoff from Thursday to Tuesday at noon.",
+   "facts": {
+    "days_before_delivery": 6,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "hand_to_person",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

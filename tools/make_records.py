@@ -20,7 +20,12 @@ RAW = ROOT / "records" / "raw"
 # The Sim Hours runs this repository reports on: (product, run_id, label)
 RUNS = [
     ("halden-trail", "01a2803e-5589-7057-885c-ac9a25fbd693", "halden-trail-run3"),
+    ("larkspur-box-desk", "01a28e7c-9b61-7203-9482-d10da32fe983", "larkspur-run4"),
+    ("larkspur-box-desk", "01a28f4f-bdf3-710a-9ca8-358bbcaa7619", "larkspur-run5"),
 ]
+
+# The Larkspur harness writes its own stage ledger while it runs (factory.Ledger); records/raw/ledger/ is a copy.
+HARNESS_LEDGER = RAW / "ledger"
 
 
 def load(name):
@@ -49,6 +54,7 @@ def main():
     (ROOT / "ledger").mkdir(exist_ok=True)
     (ROOT / "results").mkdir(exist_ok=True)
 
+    ledgers = {}
     for product, run_id, label in RUNS:
         t0, t1 = window(orders, run_id)
         inrun = lambda rows: [r for r in rows if t0 <= r["t"] < t1]
@@ -65,7 +71,15 @@ def main():
             w.writerows(rows)
 
         # ---- ledger/: every stage the harness ran for this product in this run
+        own = HARNESS_LEDGER / f"{product}.jsonl"
         ledger = []
+        if own.exists():
+            ledger = [json.loads(l) for l in own.read_text(encoding="utf-8").splitlines() if l.strip()]
+            ledger = [r for r in ledger if r.get("run_id") == run_id]
+        if ledger:
+            ledgers.setdefault(product, []).extend(ledger)
+            write_results(product, run_id, label, dl, wc, ledger)
+            continue
         asks = [c for c in wc if c["tool"] == "ask_person"]
         new = next(o for o in run_orders if o["order"]["kind"] == "new_product")
         if asks:
@@ -87,11 +101,17 @@ def main():
                 ledger.append({"product": product, "run_id": run_id, "stage": "change 1.1.0", "harness": "halden-desk-harness (no coding agent)",
                                "model": "none", "tokens": 0, "cost_usd": 0, "started_utc": iso(o["t"]),
                                "seconds": round(live[0]["t"] - o["t"], 1), "outcome": live[0].get("out", "")[:200], "commit": None})
+        ledgers.setdefault(product, []).extend(ledger)
+        write_results(product, run_id, label, dl, wc, ledger)
+
+    for product, rows in ledgers.items():
         with open(ROOT / "ledger" / f"{product}.jsonl", "w", encoding="utf-8") as f:
-            for r in ledger:
+            for r in rows:
                 f.write(json.dumps(r) + "\n")
 
-        # ---- results/: the figures RESULTS.md quotes
+
+def write_results(product, run_id, label, dl, wc, ledger):
+        """results/: the figures RESULTS.md quotes."""
         ms = [r["ms"] for r in dl if r.get("ms") is not None]
         by = {}
         for r in dl:
@@ -108,8 +128,11 @@ def main():
             "deferred_for_approval": sum(1 for r in dl if r["status"] == "deferred" and "approval requested" in r.get("summary", "")),
             "deferred_by_error": sum(1 for r in dl if r["status"] == "deferred" and r.get("summary", "").startswith("error")),
             "world_calls": len(wc), "world_call_errors": sum(1 for c in wc if "error" in c), "world_calls_by_tool": dict(sorted(tools.items())),
-            "model_cost_usd": 0, "model_tokens": "not recorded",
-            "stages": [{k: r[k] for k in ("stage", "seconds", "outcome")} for r in ledger],
+            "model_cost_usd": round(sum(float(r.get("cost_usd") or 0) for r in ledger), 6),
+            "model_tokens": {"in": sum(int(r.get("tokens_in") or 0) for r in ledger),
+                             "out": sum(int(r.get("tokens_out") or 0) for r in ledger)} if any("tokens_in" in r for r in ledger) else "not recorded",
+            "model_calls_by_model": {m: sum(1 for r in ledger if r.get("model") == m) for m in sorted({r.get("model") for r in ledger}) if m and m != "none"},
+            "stages": [{k: r.get(k) for k in ("stage", "model", "seconds", "cost_usd", "outcome", "commit")} for r in ledger],
         }
         (ROOT / "results" / f"{label}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         print(json.dumps(res, indent=1))

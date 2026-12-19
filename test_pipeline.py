@@ -98,8 +98,8 @@ def test_order_to_change(pipeline):
     log = subprocess.run(["git", "log", "--format=%an|%s"], cwd=repo, capture_output=True, text=True, check=True).stdout.splitlines()
     assert all(l.startswith("segenet-harness|#") for l in log)               # harness identity, every commit names its issue
     assert not list(repo.rglob("checks-*.json"))                              # checks are not in the product repository
-    assert (root / "examiner" / "larkspur-box-desk" / "checks-v1.json").exists()
-    assert (root / "molds" / "larkspur-box-desk" / "MOLD-v1.md").exists()
+    assert (root / "examiner" / "larkspur-box-desk" / "checks-RUN1-v1.json").exists()
+    assert (root / "molds" / "larkspur-box-desk" / "RUN1/MOLD-v1.md").exists()
 
     released = [kw["release"] for t, kw in calls if t == "mark_build_complete"][0]
     live = [kw for t, kw in calls if t == "report_change_live"][0]

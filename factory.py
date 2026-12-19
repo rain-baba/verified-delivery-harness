@@ -67,6 +67,7 @@ async def chat(ledger: Ledger, stage: str, model: str, system: str, user: str, *
     if ledger.spent >= BUDGET_USD:
         raise BudgetExceeded(f"model budget of ${BUDGET_USD:.2f} reached")
     body = {"model": model, "temperature": 0, "max_tokens": max_tokens, "usage": {"include": True},
+            "reasoning": {"effort": "low"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if json_out:
         body["response_format"] = {"type": "json_object"}
@@ -170,7 +171,10 @@ async def build_mold(ledger: Ledger, brief: str, conversations: List[dict], poli
         parts.append(f"PREVIOUS MOLD (version {version - 1}):\n{json.dumps(previous)[:6000]}")
     if change_text:
         parts.append(f"CHANGE ORDER (apply it; keep everything else):\n{change_text}")
-    mold = await chat(ledger, f"mold v{version}", BUILDER_MODEL, MOLD_SYSTEM, "\n".join(parts)[:60000])
+    try:
+        mold = await chat(ledger, f"mold v{version}", BUILDER_MODEL, MOLD_SYSTEM, "\n".join(parts)[:60000], max_tokens=12000)
+    except ValueError:      # an empty answer (the model spent its tokens thinking): once more, on the examiner's vendor
+        mold = await chat(ledger, f"mold v{version} retry", EXAMINER_MODEL, MOLD_SYSTEM, "\n".join(parts)[:60000], max_tokens=12000)
     mold["version"] = version
     return mold
 
@@ -208,7 +212,7 @@ async def write_checks(ledger: Ledger, product: str, mold: dict) -> dict:
     checks = await chat(ledger, f"checks v{mold.get('version')}", EXAMINER_MODEL, CHECKS_SYSTEM, json.dumps(mold)[:40000], max_tokens=6000)
     d = CHECKS_DIR / product
     d.mkdir(parents=True, exist_ok=True)
-    (d / f"checks-v{mold.get('version')}.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
+    (d / f"checks-{ledger.run_id[:8]}-v{mold.get('version')}.json").write_text(json.dumps(checks, indent=1), encoding="utf-8")
     return checks
 
 
@@ -244,7 +248,7 @@ def run_gate(ledger: Ledger, product: str, version: str, checks: dict, decide: C
            "passed": sum(1 for r in results if r["match"]), "blocking": blocking, "released": not blocking, "results": results}
     gd = ROOT / "gate"
     gd.mkdir(exist_ok=True)
-    (gd / f"{product}-{version}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
+    (gd / f"{product}-{ledger.run_id[:8]}-{version}.json").write_text(json.dumps(rec, indent=1, default=str), encoding="utf-8")
     ledger.add(f"gate {version}", seconds=time.time() - t0,
                outcome=f"{rec['passed']}/{rec['checks']} matched; blocking: {blocking or 'none'}; released: {rec['released']}")
     return rec

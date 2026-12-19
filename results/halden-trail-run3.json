@@ -38,23 +38,33 @@
   "teamchat_request_approval": 5,
   "view": 1
  },
- "model_cost_usd": 0,
+ "model_cost_usd": 0.0,
  "model_tokens": "not recorded",
+ "model_calls_by_model": {},
  "stages": [
   {
    "stage": "discover",
+   "model": "none",
    "seconds": 38.6,
-   "outcome": "10 of 10 questions answered"
+   "cost_usd": 0,
+   "outcome": "10 of 10 questions answered",
+   "commit": null
   },
   {
    "stage": "release 1.0.0",
+   "model": "none",
    "seconds": 55.2,
-   "outcome": "{'order_id': 'halden-order-1', 'product_id': 'halden-refund-desk', 'version': '1.0.0', 'seq': 27, 'repeat': False}"
+   "cost_usd": 0,
+   "outcome": "{'order_id': 'halden-order-1', 'product_id': 'halden-refund-desk', 'version': '1.0.0', 'seq': 27, 'repeat': False}",
+   "commit": null
   },
   {
    "stage": "change 1.1.0",
+   "model": "none",
    "seconds": 6.9,
-   "outcome": "{'order_id': 'halden-change-1', 'version': '1.1.0', 'seq': 278}"
+   "cost_usd": 0,
+   "outcome": "{'order_id': 'halden-change-1', 'version': '1.1.0', 'seq': 278}",
+   "commit": null
   }
  ]
 }

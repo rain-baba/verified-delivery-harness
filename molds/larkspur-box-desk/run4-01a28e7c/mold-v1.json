@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "product": "larkspur-box-desk",
+ "rules": [],
+ "defaults": [
+  {
+   "id": "D1",
+   "rule": "Hand every ticket to a person and move no money",
+   "reason": "mold could not be built: model did not return JSON: ''"
+  }
+ ]
+}

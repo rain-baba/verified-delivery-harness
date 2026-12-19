@@ -1,0 +1,25 @@
+{
+ "checks": [
+  {
+   "id": "C1",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "I have a question about my upcoming Larkspur box and need help.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "hand_off_to_person",
+    "amount": 0,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

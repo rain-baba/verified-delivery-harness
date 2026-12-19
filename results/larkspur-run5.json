@@ -1,0 +1,165 @@
+{
+ "run_id": "01a28f4f-bdf3-710a-9ca8-358bbcaa7619",
+ "product": "larkspur-box-desk",
+ "deliveries": 204,
+ "by_version_and_status": {
+  "1.0.0 deferred": 125,
+  "1.0.0 handled": 25,
+  "1.1.0 deferred": 47,
+  "1.1.0 handled": 7
+ },
+ "delivery_ms": {
+  "min": 1519,
+  "median": 5279.0,
+  "mean": 10827,
+  "max": 100118
+ },
+ "deliveries_over_120s": 0,
+ "deferred_for_approval": 0,
+ "deferred_by_error": 172,
+ "world_calls": 1355,
+ "world_call_errors": 513,
+ "world_calls_by_tool": {
+  "ask_person": 38,
+  "helpdesk_get_ticket": 225,
+  "helpdesk_merge": 1,
+  "helpdesk_reply": 31,
+  "helpdesk_set_status": 31,
+  "kitchen_file_packing_report": 1,
+  "kitchen_get_cutoffs": 1,
+  "mark_build_complete": 1,
+  "orders_get": 248,
+  "orders_get_subscription": 334,
+  "orders_search": 170,
+  "payments_get": 77,
+  "payments_issue_credit": 5,
+  "payments_refund": 21,
+  "policy_list": 1,
+  "report_change_live": 2,
+  "teamchat_post": 167,
+  "view": 1
+ },
+ "model_cost_usd": 0.011789,
+ "model_tokens": {
+  "in": 13463,
+  "out": 37618
+ },
+ "model_calls_by_model": {
+  "deepseek/deepseek-v4.1-flash-1214": 2,
+  "mistralai/mistral-5-flash": 3
+ },
+ "stages": [
+  {
+   "stage": "discover",
+   "model": "none",
+   "seconds": 133.98,
+   "cost_usd": 0.0,
+   "outcome": "36 of 36 questions answered; 2 policy reads",
+   "commit": null
+  },
+  {
+   "stage": "mold v1",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "seconds": 49.84,
+   "cost_usd": 0.005039,
+   "outcome": "ok",
+   "commit": null
+  },
+  {
+   "stage": "mold v1 retry",
+   "model": "mistralai/mistral-5-flash",
+   "seconds": 27.79,
+   "cost_usd": 0.0017,
+   "outcome": "ok",
+   "commit": null
+  },
+  {
+   "stage": "plan mold v1",
+   "model": "none",
+   "seconds": 0.0,
+   "cost_usd": 0.0,
+   "outcome": "12 rules, 7 defaults",
+   "commit": "bbc227aec3eda2e741f5ebe94c99cffb7aabe782"
+  },
+  {
+   "stage": "implement 1.0.0",
+   "model": "none",
+   "seconds": 2.04,
+   "cost_usd": 0.0,
+   "outcome": "config from mold v1; defaults used: 6",
+   "commit": "dab938cd016c12f2cf38bc44427267c818f2a9a3"
+  },
+  {
+   "stage": "checks v1",
+   "model": "mistralai/mistral-5-flash",
+   "seconds": 27.44,
+   "cost_usd": 0.002046,
+   "outcome": "ok",
+   "commit": null
+  },
+  {
+   "stage": "gate 1.0.0",
+   "model": "none",
+   "seconds": 0.03,
+   "cost_usd": 0.0,
+   "outcome": "0/0 matched; blocking: none; released: True",
+   "commit": null
+  },
+  {
+   "stage": "release 1.0.0",
+   "model": "none",
+   "seconds": 2.99,
+   "cost_usd": 0.0,
+   "outcome": "{\"order_id\": \"larkspur-order-1\", \"product_id\": \"larkspur-box-desk\", \"version\": \"1.0.0\", \"seq\": 85, \"repeat\": false}",
+   "commit": "2a186047546d85399286fed60f52d21d30805921"
+  },
+  {
+   "stage": "mold v2",
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "seconds": 27.96,
+   "cost_usd": 0.000959,
+   "outcome": "ok",
+   "commit": null
+  },
+  {
+   "stage": "plan mold v2",
+   "model": "none",
+   "seconds": 0.0,
+   "cost_usd": 0.0,
+   "outcome": "change order applied to the mold",
+   "commit": "b09d2ae8d2fe965c0587b46b417462a604ff36e7"
+  },
+  {
+   "stage": "implement 1.1.0",
+   "model": "none",
+   "seconds": 1.52,
+   "cost_usd": 0.0,
+   "outcome": "config from mold v2; defaults used: 6",
+   "commit": "5835d7776b5a87eb893fd1a449de8499ea30dbf0"
+  },
+  {
+   "stage": "checks v2",
+   "model": "mistralai/mistral-5-flash",
+   "seconds": 46.58,
+   "cost_usd": 0.002045,
+   "outcome": "ok",
+   "commit": null
+  },
+  {
+   "stage": "gate 1.1.0",
+   "model": "none",
+   "seconds": 0.0,
+   "cost_usd": 0.0,
+   "outcome": "0/0 matched; blocking: none; released: True",
+   "commit": null
+  },
+  {
+   "stage": "change live 1.1.0",
+   "model": "none",
+   "seconds": 42.55,
+   "cost_usd": 0.0,
+   "outcome": "{\"order_id\": \"larkspur-change-1\", \"version\": \"1.1.0\", \"seq\": 1602}",
+   "commit": "ed2948c2681147b978824140a328ce2ba828e281"
+  }
+ ]
+}

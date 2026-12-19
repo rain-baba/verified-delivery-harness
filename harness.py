@@ -309,7 +309,7 @@ class World:
                     if str(out.get("status")).lower() != "ok":
                         raise WorldError(f"{tool} failed: {json.dumps(out, default=str)[:400]}")
                     out = out["response"]      # Halden services answer {"status", "replayed", "response", "tool"}
-                jl("world_calls.jsonl", {"t": time.time(), "w": self.label, "tool": tool, "args": args, "ms": int((time.time() - t0) * 1000), "out": str(out)[:600]})
+                jl("world_calls.jsonl", {"t": time.time(), "w": self.label, "tool": tool, "args": args, "ms": int((time.time() - t0) * 1000), "out": str(out)[:2000]})
                 return out
             except WorldError as e:
                 jl("world_calls.jsonl", {"t": time.time(), "w": self.label, "tool": tool, "args": args, "error": str(e)[:600]})
@@ -819,6 +819,7 @@ class Desk:
 
 # ============================================================ relay loop
 desk = Desk()
+RELAY_UP = False
 
 
 def _norm_item(i: dict) -> dict:
@@ -896,6 +897,8 @@ async def relay_once():
     async with streamablehttp_client(RELAY_URL, headers={"Authorization": f"Bearer {RELAY_KEY}"}) as (r, w, _):
         async with ClientSession(r, w) as s:
             await s.initialize()
+            global RELAY_UP
+            RELAY_UP = True
             log.info("relay connected; waiting for work")
             while True:
                 try:
@@ -923,12 +926,16 @@ async def relay_once():
 async def main():
     if not RELAY_KEY:
         sys.exit("Set SWRELAY_KEY to the relay key (swrelay.v1....) shown in Sim Hours")
+    global RELAY_UP
     delay = 1
     while True:
+        RELAY_UP = False
         try:
             await relay_once()
         except Exception:  # noqa
-            log.exception("relay dropped; reconnecting in %ss", delay)
+            if RELAY_UP:                       # it was connected: start the waits again from 1 s
+                delay = 1
+            log.exception("relay dropped; reconnecting in %.0fs", delay)
             await asyncio.sleep(delay)
             delay = backoff(delay)
 

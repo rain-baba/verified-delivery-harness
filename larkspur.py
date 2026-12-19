@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import shutil
 import time
 
@@ -26,31 +27,45 @@ from larkspur_app import LarkspurApp
 PRODUCT = "larkspur-box-desk"
 log = H.log
 
+# Specific questions get specific answers; the people answer general ones with "ask me about ...".
 QUESTIONS = {
-    "default": [
-        "What is your role, what should the new box desk do for you, and how will you know it works?",
-        "Please list every rule the desk must follow in your area, with exact numbers, cutoffs, limits and edge cases.",
-        "Which tickets must always go to a person instead of being decided by the software, and why?",
-        "What does software usually get wrong in your area that we should know before we build?",
+    "care": [
+        "How should replies to customers look: tone, length, and the sign-off?",
+        "When the desk cannot decide a ticket, how should it hand it to your team: which ticket status, and which team chat channel?",
+        "Which status should a ticket have while we wait for the customer to send something, and which when it is finished?",
+        "A customer writes twice about the same order. Should the second ticket be merged into the first, or answered on its own?",
+        "A customer asks to change their delivery address but does not give the new address. What should the desk do?",
+        "Which tickets must never be closed by the software without one of your team seeing them?",
+        "What do customers ask for most on a Sunday evening, and what should the desk always do for them?",
+        "How do we find a customer's subscription id from their order or ticket?",
     ],
     "kitchen": [
-        "What are the cutoffs for skipping, pausing, swapping meals or changing an address before a delivery, in which time zone?",
+        "What are the packing cutoffs for each delivery day, in which time zone, and what happens to a skip, pause, swap or address change that comes in after the cutoff?",
+        "The 'Changing your box' policy page says 48 hours. Is that still right?",
         "How must allergen requests and meal swaps be handled, and what must never happen?",
-        "What should the Monday packing report contain, where does it go, and what happens if it is late or repeated?",
+        "A customer asks to pause for two weeks. Which weeks are paused, and from when?",
+        "What should the Monday packing report contain, for which week, and what happens if it is filed twice?",
+        "A customer complains that a meal contained an allergen they declared. What should happen?",
+        "Which week does 'skip next week's box' mean if the request comes in on a Monday morning?",
     ],
     "accounts": [
-        "When do customers get a refund versus a credit for missing or spoiled items, how much, and with what limits or caps?",
-        "Which refunds or credits need approval, above what amount, where are approvals requested, and what happens on a rejection?",
-        "How do refund settlements come back to us, and how should repeated or duplicate events be handled?",
+        "When do customers get a refund to the card versus store credit for missing or spoiled items, and at what amount?",
+        "A customer asks for more than the item cost. What amount do we refund?",
+        "Which refunds or credits need your approval: above or at what amount exactly, and in which channel?",
+        "What should happen if you reject an approval?",
+        "A whole box never arrived. Do we refund the whole box including delivery, and does it need approval?",
+        "Spoiled item but no photo: what do we do? And spoiled with a photo but the customer wants cash instead of credit?",
+        "Approval decisions sometimes arrive twice, and payments are sometimes slow. How should the desk handle that?",
     ],
     "office": [
-        "How are office customers and their orders different from home customers: billing, invoices, cutoffs, refunds or approvals?",
-        "Which office-customer requests must the software never handle on its own?",
+        "How are office customers' orders paid: by card or by invoice?",
+        "When an office customer's box or lunches are missing, do we refund the card, credit their invoice, or pass it to you?",
+        "Do office refunds or credits need approval, and from whom?",
+        "Is there anything the desk must never do on its own for an office customer?",
     ],
-    "care": [
-        "How should replies to customers look: tone, length, what to name, and the sign-off?",
-        "Which ticket statuses should the desk use for waiting on the customer, handed to a person, and finished?",
-        "What do customers ask for most, and which of those can be closed without your team?",
+    "default": [
+        "What is your role, and what should the new box desk do for you?",
+        "Please list every rule the desk must follow in your area, with exact numbers, cutoffs and limits.",
     ],
 }
 
@@ -78,6 +93,7 @@ class LarkspurDesk(H.Desk):
         self.mold = None
         self.issues = 0
         self.inputs = {}
+        self.change_texts: list = []
 
     @property
     def version(self) -> str:                      # read once per delivery by Desk.deliver
@@ -92,7 +108,7 @@ class LarkspurDesk(H.Desk):
         md = F.mold_markdown(mold)
         self.repo.write("MOLD.md", md)
         self.repo.write("mold.json", json.dumps(mold, indent=1))
-        d = H.ROOT / "molds" / PRODUCT
+        d = H.ROOT / "molds" / PRODUCT / (self.ledger.run_id[:8] if self.ledger else "local")
         d.mkdir(parents=True, exist_ok=True)
         (d / f"mold-v{mold['version']}.json").write_text(json.dumps(mold, indent=1), encoding="utf-8")
         (d / f"MOLD-v{mold['version']}.md").write_text(md, encoding="utf-8")
@@ -105,7 +121,7 @@ class LarkspurDesk(H.Desk):
     async def _make_version(self, version: str, mold: dict, issue_no: int, run_id: str) -> tuple:
         """implement, check and gate one version. Returns (app, gate record, commit)."""
         t0 = time.time()
-        app = LarkspurApp(mold, version)
+        app = LarkspurApp(mold, version, change_text="\n".join(self.change_texts), convs=self.inputs.get("convs", []))
         self.repo.write("app/config.json", json.dumps(app.config, indent=1))
         shutil.copy(H.ROOT / "larkspur_app.py", self.repo.dir / "app" / "larkspur_app.py")
         sha = self.repo.commit(issue_no, f"implement {version} from mold v{mold['version']}")
@@ -126,6 +142,7 @@ class LarkspurDesk(H.Desk):
         run_id = a.get("run_id") or "local"
         st = self.orders[oid]
         self.ledger, self.repo = F.Ledger(PRODUCT, run_id), F.ProductRepo(PRODUCT, run_id)
+        self.issues = len(list((self.repo.dir / "issues").glob("*.md"))) if (self.repo.dir / "issues").exists() else 0
 
         # discover
         st["state"], t0 = "discovering", time.time()
@@ -155,7 +172,7 @@ class LarkspurDesk(H.Desk):
         jobs = []
         for p in people:
             pid = str(H.pick(p, "id", "persona_id"))
-            for q in QUESTIONS["default"] + QUESTIONS[role_group(p)]:
+            for q in QUESTIONS[role_group(p)] + QUESTIONS["default"]:
                 if len(jobs) < 56:
                     jobs.append(ask(pid, q))
         await asyncio.gather(*jobs)
@@ -166,6 +183,10 @@ class LarkspurDesk(H.Desk):
                     pages.append({"tool": tool, "out": await self.factory.call(tool, retries=2)})
                 except Exception as e:  # noqa
                     pages.append({"tool": tool, "error": str(e)[:200]})
+        try:
+            pages.append({"tool": "practice_probe", "out": await asyncio.wait_for(self._practice_probe(), 60)})
+        except Exception as e:  # noqa
+            log.warning("practice probe: %s", str(e)[:200])
         self.inputs = {"brief": brief, "convs": convs, "pages": pages}
         rec = H.ROOT / "logs" / "larkspur"
         rec.mkdir(parents=True, exist_ok=True)
@@ -214,6 +235,65 @@ class LarkspurDesk(H.Desk):
         self._release_record("1.0.0", sha, run_id, "new_product")
         log.info("build complete: %s", res)
         st["state"], st["release"] = "live", "1.0.0"
+        asyncio.create_task(self._poll_approvals())
+
+    async def _practice_probe(self) -> dict:
+        """Read the practice copy (factory token, allowed in phase 1) to learn how subscription ids look."""
+        import larkspur_app as A
+        found, rows = {}, []
+        for q in ("skip", "pause", "swap", "address", "box"):
+            try:
+                out = await self.factory.call("helpdesk_search", query=q, retries=2)
+            except Exception as e:  # noqa
+                rows.append({"q": q, "error": str(e)[:200]})
+                continue
+            rows.append({"q": q, "out": str(out)[:1500]})
+            for tid in re.findall(r"[A-Z]{1,4}-\d+", json.dumps(out, default=str))[:3]:
+                try:
+                    t = await self.factory.call("helpdesk_get_ticket", ticket_id=tid, retries=1)
+                except Exception:  # noqa
+                    continue
+                tk = t.get("ticket", t) if isinstance(t, dict) else {}
+                oid, cust = str(A.find(tk, "order_id") or ""), str(A.find(tk, "customer") or "")
+                if oid and oid not in found:
+                    found[oid] = cust
+        for oid, cust in list(found.items())[:4]:
+            for i, cand in enumerate(A.sub_candidates(oid, cust)):
+                try:
+                    sub = await self.factory.call("orders_get_subscription", subscription_id=cand, retries=1)
+                except Exception:  # noqa
+                    continue
+                self.sub_pattern = i
+                rows.append({"order": oid, "customer": cust, "subscription_id": cand, "pattern": i, "sub": str(sub)[:1500]})
+                log.info("practice: subscription id for %s is %s", oid, cand)
+                break
+            if getattr(self, "sub_pattern", None) is not None:
+                break
+        H.jl("practice_probe.jsonl", {"t": time.time(), "rows": rows})
+        return {"orders": found, "sub_pattern": getattr(self, "sub_pattern", None)}
+
+    async def _poll_approvals(self):
+        """Backup for the approval webhook: a deferred ticket must finish even if its decision event is lost."""
+        while True:
+            await asyncio.sleep(45)
+            try:
+                rows = self.db.c.execute("select k, v from kv where ns='pending'").fetchall()
+            except Exception:  # noqa
+                continue
+            for aid, v in rows:
+                p = json.loads(v)
+                if p.get("done") or not aid:
+                    continue
+                try:
+                    out = await self.app.call("teamchat_get_approval", approval_id=aid, retries=2)
+                except Exception as e:  # noqa
+                    if H.is_dead_token(str(e)):
+                        return                               # the run is over: stop calling with its token
+                    continue
+                decision = str(H.pick(H.unwrap(out, "approval"), "decision", "status", default="")).lower()
+                if decision in ("approved", "rejected"):
+                    app = self.versions.get(self.live)
+                    await app.on_webhook(self, {"type": "approval.decided", "data": {"approval_id": aid, "decision": decision}})
 
     # ---------------------------------------------------------- change while live
     async def change(self, a: dict):
@@ -226,6 +306,7 @@ class LarkspurDesk(H.Desk):
             self.factory = H.World(w["mcp_url"], w["factory_token"], "factory")
         major, minor = (int(x) for x in self.live.split(".")[:2])
         new_version = f"{major}.{minor + 1}.0"
+        self.change_texts.append(text)
         no, rel = self._issue(f"Change order {oid}", text)
         try:
             mold = await F.build_mold(self.ledger, self.inputs.get("brief", ""), self.inputs.get("convs", []), self.inputs.get("pages", []),
@@ -278,7 +359,7 @@ class LarkspurDesk(H.Desk):
             f.write(json.dumps({"t": time.time(), **a}, default=str) + "\n")
         for label in ("factory", "app"):
             src = H.ROOT / "logs" / f"schemas_{label}.json"
-            if src.exists() and not (d / f"schemas_{label}.json").exists():
+            if src.exists():
                 (d / f"schemas_{label}.json").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
         if self.probes < 15 and self.app is not None:
             self.probes += 1

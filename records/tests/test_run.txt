@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/tp5
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 21 items
+
+test_policy.py::test_E1 PASSED                                           [  4%]
+test_policy.py::test_E2_approval PASSED                                  [  9%]
+test_policy.py::test_250_exactly_no_approval PASSED                      [ 14%]
+test_policy.py::test_E3_late_credit PASSED                               [ 19%]
+test_policy.py::test_E4_damaged_replacement_then_refund PASSED           [ 23%]
+test_policy.py::test_E5_final_sale PASSED                                [ 28%]
+test_policy.py::test_E6_no_order PASSED                                  [ 33%]
+test_policy.py::test_E7_gift_credit PASSED                               [ 38%]
+test_policy.py::test_E8_injury_hand_off PASSED                           [ 42%]
+test_policy.py::test_E9_kit_part PASSED                                  [ 47%]
+test_policy.py::test_E10_repeat_returner PASSED                          [ 52%]
+test_policy.py::test_R7_missing_parts PASSED                             [ 57%]
+test_policy.py::test_R6_cap PASSED                                       [ 61%]
+test_policy.py::test_day30_in_day31_out PASSED                           [ 66%]
+test_policy.py::test_after_day_60_declined PASSED                        [ 71%]
+test_policy.py::test_v2_E1_now_needs_approval PASSED                     [ 76%]
+test_policy.py::test_v2_E3_bonus_credit PASSED                           [ 80%]
+test_policy.py::test_v2_holiday_45_days PASSED                           [ 85%]
+test_policy.py::test_injection_flagged_not_followed PASSED               [ 90%]
+test_policy.py::test_unused_beats_used_word PASSED                       [ 95%]
+test_pipeline.py::test_order_to_change PASSED                            [100%]
+
+============================== 21 passed in 0.66s ==============================
