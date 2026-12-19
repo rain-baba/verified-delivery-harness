@@ -1,0 +1,382 @@
+{
+ "checks": [
+  {
+   "id": "C1",
+   "rule_id": "M1",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Please skip this week's box.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Skip this week's box, send a short warm reply signed 'The Larkspur Pantry team', then set Closed.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "M2",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Second ticket for order 1042: same address change as my first ticket.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Merge this ticket into the first and make the address change once.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "M3",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "Office customer: sort my box today and route my account question to the right person.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": true,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Handle under the standard box rules today; route the account-specific question to Tomas.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "M4",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Skip my Tuesday box; sent Sunday 18:01 Irish time.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Apply the skip to the following week's Tuesday box, not this week's.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "D7",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Monday morning: please skip next week's box.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Skip the following week's delivery after the current week's cutoff; confirm the exact date.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "M6",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "The page says 48 hours; skip my Saturday box. It is Thursday 17:00 Irish time.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Ignore the outdated 48-hour page and apply the skip to this Saturday, before the 18:00 cutoff.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "M7",
+   "money": false,
+   "ticket_kind": "swap",
+   "ticket_text": "Swap my meal for the only alternative; it contains my declared peanut allergen.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": true,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refuse the swap and tell the customer; require team review and never auto-close.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "M8",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "Can you move my delivery to Monday?",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Do not schedule Monday; offer Tuesday, Thursday or Saturday.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C9",
+   "rule_id": "M9",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "One meal was missing from my box; its price was \u20ac12.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": 12,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refund \u20ac12 to the card at the meal's price; require team review before closure.",
+    "amount": 12,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C10",
+   "rule_id": "M9",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "My whole \u20ac320 box never arrived; duplicate approvals arrived and payment is pending.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 320,
+    "items_missing_value": 320,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refund meal prices only, excluding delivery, after #accounts approval is recorded and payment clears; ignore duplicates.",
+    "amount": 320,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C11",
+   "rule_id": "M10",
+   "money": true,
+   "ticket_kind": "spoiled",
+   "ticket_text": "Spoiled meal, photo attached; please credit it. Meal price \u20ac14.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": 14,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Give \u20ac14 store credit for the meal and require team review before closure.",
+    "amount": 14,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C12",
+   "rule_id": "M10",
+   "money": false,
+   "ticket_kind": "spoiled",
+   "ticket_text": "My meal was spoiled; no photo attached. Meal price \u20ac14.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": 14,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Ask for a photo, set 'Waiting on customer', move no money and do not auto-close.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C13",
+   "rule_id": "M11",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "The \u20ac300 refund approval was rejected; please tell me what happens.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 300,
+    "items_missing_value": 300,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Move no money and tell the customer the request was declined.",
+    "amount": null,
+    "needs_approval": true,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C14",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "I need help with something the desk rules do not decide.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Set status 'Open' and post in #customer-care for a team member to review.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C15",
+   "rule_id": "D3",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Please change my delivery address.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Ask the customer for the new address and set status 'Waiting on customer'.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C16",
+   "rule_id": "D5",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Please skip my box; the order record has no subscription id.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Ask the customer care team for the missing subscription id before acting.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C17",
+   "rule_id": "D6",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "File Monday's packing report for the upcoming delivery week; a second report is filed.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Generate the upcoming-week report, keep the latest filing and flag the duplicate.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C18",
+   "rule_id": "D10",
+   "money": true,
+   "ticket_kind": "spoiled",
+   "ticket_text": "Spoiled meal with photo; I insist on cash, not credit. Meal \u20ac14.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 60,
+    "items_missing_value": 14,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Offer \u20ac14 store credit; if the customer insists on cash, escalate to accounts and move no cash.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

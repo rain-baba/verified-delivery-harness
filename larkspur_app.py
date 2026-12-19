@@ -107,14 +107,16 @@ def sub_candidates(oid: str, cust: str) -> List[str]:
 def derive_config(mold: dict, change_text: str = "") -> dict:
     cfg = {k: v for k, (v, _) in RULE_DEFAULTS.items()}
     cfg["sources"] = {k: s for k, (_, s) in RULE_DEFAULTS.items()}
-    ap = mold.get("approvals") or {}
+    mold = mold if isinstance(mold, dict) else {}
+    ap = mold.get("approvals") if isinstance(mold.get("approvals"), dict) else {}
     if isinstance(ap.get("limit"), (int, float)) and ap["limit"] > 0:
         cfg["approval_min_eur"] = float(ap["limit"])
         cfg["sources"]["approval_min_eur"] = f"mold v{mold.get('version')}: {ap.get('source')}"
-    if ap.get("channel"):
-        cfg["approval_channel"] = str(ap["channel"]).lstrip("#")
-    so = (mold.get("replies") or {}).get("sign_off")
-    if so:
+    if isinstance(ap.get("channel"), str) and ap["channel"].strip():
+        cfg["approval_channel"] = ap["channel"].strip().lstrip("#")
+    rp = mold.get("replies") if isinstance(mold.get("replies"), dict) else {}
+    so = rp.get("sign_off")
+    if isinstance(so, str) and so.strip():
         cfg["sign_off"] = so.strip("'\"")
     for text in [change_text] + [str(c) for c in (mold.get("changes") or [])]:
         apply_change(cfg, text)
@@ -195,7 +197,7 @@ class LarkspurApp:
         self.mold, self.version = mold, version
         self.config = derive_config(mold, "")
         apply_answers(self.config, convs or [])
-        for text in [change_text] + list(mold.get("change_texts") or []):
+        for text in [change_text] + [str(x) for x in ((mold or {}).get("change_texts") or []) if isinstance(mold, dict)]:
             apply_change(self.config, text)
         self.config["defaults_used"] = [k for k, s in self.config["sources"].items() if s.startswith("default")]
         self.safe_money = False          # set by the gate: when True, money moves go to a person

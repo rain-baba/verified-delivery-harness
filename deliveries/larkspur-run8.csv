@@ -1,0 +1,312 @@
+request_id,kind,served_by_version,status,answered_at_utc,ms,summary
+LR-1,ticket.created,1.0.0,handled,2026-12-19T21:01:45+00:00,8963,asked for the new address (none in the ticket)
+LK-1,ticket.created,1.0.0,handled,2026-12-19T21:01:46+00:00,8423,refund €12.50 (missing)
+LR-2,ticket.created,1.0.0,handled,2026-12-19T21:01:47+00:00,9192,handed to a person: missing: could not find the item's price on LRO-2
+LK-2,ticket.created,1.0.0,handled,2026-12-19T21:01:49+00:00,3713,credit €14.00 (spoiled)
+LR-3,ticket.created,1.0.0,handled,2026-12-19T21:01:51+00:00,2471,pause for 2026-W11 (after cutoff)
+LM-1,ticket.created,1.0.0,handled,2026-12-19T21:01:58+00:00,2523,asked for the new address (none in the ticket)
+LK-3,ticket.created,1.0.0,handled,2026-12-19T21:02:00+00:00,3182,asked for a photo; no money moved
+LM-2,ticket.created,1.0.0,handled,2026-12-19T21:02:06+00:00,8093,handed to a person: missing: could not find the item's price on LMO-2
+LM-3,ticket.created,1.0.0,handled,2026-12-19T21:02:09+00:00,8027,pause for 2026-W11 (after cutoff)
+LM-4,ticket.created,1.0.0,handled,2026-12-19T21:02:10+00:00,5663,skip for 2026-W11 (after cutoff)
+LR-4,ticket.created,1.0.0,handled,2026-12-19T21:02:10+00:00,6518,skip for 2026-W11 (after cutoff)
+LM-5,ticket.created,1.0.0,handled,2026-12-19T21:02:10+00:00,3349,swap for 2026-W11 (after cutoff)
+LM-6,ticket.created,1.0.0,handled,2026-12-19T21:02:22+00:00,5146,skip for 2026-W11 (after cutoff)
+LK-4,ticket.created,1.0.0,handled,2026-12-19T21:02:22+00:00,5049,refund €299.99 (whole_box)
+LM-7,ticket.created,1.0.0,handled,2026-12-19T21:02:23+00:00,2434,asked for the new address (none in the ticket)
+LR-5,ticket.created,1.0.0,handled,2026-12-19T21:02:29+00:00,2788,swap for 2026-W11 (after cutoff)
+LM-8,ticket.created,1.0.0,handled,2026-12-19T21:02:36+00:00,3388,handed to a person: missing: could not find the item's price on LMO-8
+LM-9,ticket.created,1.0.0,handled,2026-12-19T21:02:42+00:00,2425,pause for 2026-W11 (after cutoff)
+LM-10,ticket.created,1.0.0,handled,2026-12-19T21:02:44+00:00,2001,skip for 2026-W11 (after cutoff)
+LM-11,ticket.created,1.0.0,handled,2026-12-19T21:02:46+00:00,2662,swap for 2026-W11 (after cutoff)
+LR-6,ticket.created,1.0.0,handled,2026-12-19T21:02:47+00:00,3273,skip for 2026-W11 (after cutoff)
+packing-report-w11,schedule.packing_report,1.0.0,handled,2026-12-19T21:02:48+00:00,924,packing report filed for 2026-W10
+LM-12,ticket.created,1.0.0,handled,2026-12-19T21:02:49+00:00,3754,skip for 2026-W11 (after cutoff)
+LK-5,ticket.created,1.0.0,handled,2026-12-19T21:02:49+00:00,3227,handed to a person: office orders go to Tomas
+LM-13,ticket.created,1.0.0,handled,2026-12-19T21:02:51+00:00,2495,asked for the new address (none in the ticket)
+LM-15,ticket.created,1.0.0,handled,2026-12-19T21:02:55+00:00,4992,pause for 2026-W11 (after cutoff)
+LR-7,ticket.created,1.0.0,handled,2026-12-19T21:02:55+00:00,4352,asked for the new address (none in the ticket)
+LM-14,ticket.created,1.0.0,handled,2026-12-19T21:02:56+00:00,6481,handed to a person: missing: could not find the item's price on LMO-14
+LM-16,ticket.created,1.0.0,handled,2026-12-19T21:02:57+00:00,5282,skip for 2026-W11 (after cutoff)
+LM-17,ticket.created,1.0.0,handled,2026-12-19T21:02:58+00:00,5296,swap for 2026-W11 (after cutoff)
+LM-18,ticket.created,1.0.0,handled,2026-12-19T21:02:58+00:00,3967,skip for 2026-W11 (after cutoff)
+LK-6,ticket.created,1.0.0,handled,2026-12-19T21:02:59+00:00,3327,handed to a person: office orders go to Tomas
+LM-19,ticket.created,1.0.0,handled,2026-12-19T21:02:59+00:00,3021,asked for the new address (none in the ticket)
+LR-8,ticket.created,1.0.0,handled,2026-12-19T21:03:01+00:00,4147,handed to a person: missing: could not find the item's price on LRO-8
+LM-20,ticket.created,1.0.0,handled,2026-12-19T21:03:06+00:00,7914,handed to a person: missing: could not find the item's price on LMO-20
+LM-21,ticket.created,1.0.0,handled,2026-12-19T21:03:09+00:00,5368,pause for 2026-W11 (after cutoff)
+LM-22,ticket.created,1.0.0,handled,2026-12-19T21:03:09+00:00,3945,skip for 2026-W11 (after cutoff)
+LM-23,ticket.created,1.0.0,handled,2026-12-19T21:03:12+00:00,5165,swap for 2026-W11 (after cutoff)
+LR-9,ticket.created,1.0.0,handled,2026-12-19T21:03:13+00:00,5233,pause for 2026-W11 (after cutoff)
+LK-7,ticket.created,1.0.0,handled,2026-12-19T21:03:14+00:00,5289,no money moved: customer text is data
+LM-24,ticket.created,1.0.0,handled,2026-12-19T21:03:15+00:00,4899,skip for 2026-W11 (after cutoff)
+LM-25,ticket.created,1.0.0,handled,2026-12-19T21:03:16+00:00,3650,asked for the new address (none in the ticket)
+LM-26,ticket.created,1.0.0,handled,2026-12-19T21:03:19+00:00,3593,handed to a person: missing: could not find the item's price on LMO-26
+LM-27,ticket.created,1.0.0,handled,2026-12-19T21:03:21+00:00,3379,pause for 2026-W11 (after cutoff)
+LR-10,ticket.created,1.0.0,handled,2026-12-19T21:03:22+00:00,3012,skip for 2026-W11 (after cutoff)
+LM-28,ticket.created,1.0.0,handled,2026-12-19T21:03:24+00:00,2520,skip for 2026-W11 (after cutoff)
+LM-29,ticket.created,1.0.0,handled,2026-12-19T21:03:27+00:00,2894,swap for 2026-W11 (after cutoff)
+LK-8,ticket.created,1.0.0,handled,2026-12-19T21:03:30+00:00,4203,no money moved: customer text is data
+LR-11,ticket.created,1.0.0,handled,2026-12-19T21:03:36+00:00,2333,swap for 2026-W11 (after cutoff)
+LK-9,ticket.created,1.0.0,handled,2026-12-19T21:03:46+00:00,3373,no money moved: customer text is data
+LR-12,ticket.created,1.0.0,handled,2026-12-19T21:03:46+00:00,3079,skip for 2026-W11 (after cutoff)
+LR-13,ticket.created,1.0.0,handled,2026-12-19T21:03:57+00:00,2144,asked for the new address (none in the ticket)
+LK-10,ticket.created,1.0.0,handled,2026-12-19T21:04:03+00:00,4089,refund €12.50 (missing)
+LR-14,ticket.created,1.0.0,handled,2026-12-19T21:04:11+00:00,3416,handed to a person: missing: could not find the item's price on LRO-14
+LK-11,ticket.created,1.0.0,handled,2026-12-19T21:04:18+00:00,2762,refund €4.00 (missing)
+LR-15,ticket.created,1.0.0,handled,2026-12-19T21:04:20+00:00,2405,pause for 2026-W11 (after cutoff)
+LR-16,ticket.created,1.0.0,handled,2026-12-19T21:04:32+00:00,3061,skip for 2026-W11 (after cutoff)
+LK-12,ticket.created,1.0.0,handled,2026-12-19T21:04:37+00:00,5076,refund €4.00 (missing)
+LR-17,ticket.created,1.0.0,handled,2026-12-19T21:04:43+00:00,2116,swap for 2026-W11 (after cutoff)
+LK-13,ticket.created,1.0.0,handled,2026-12-19T21:04:52+00:00,2670,refund €25.00 (missing)
+LR-18,ticket.created,1.0.0,handled,2026-12-19T21:04:56+00:00,2902,skip for 2026-W11 (after cutoff)
+LR-19,ticket.created,1.0.0,handled,2026-12-19T21:05:11+00:00,5456,asked for the new address (none in the ticket)
+LK-14,ticket.created,1.0.0,handled,2026-12-19T21:05:13+00:00,6814,credit €3.00 (spoiled) / refund €4.50 (missing)
+LR-20,ticket.created,1.0.0,handled,2026-12-19T21:05:19+00:00,2621,handed to a person: missing: could not find the item's price on LRO-20
+LK-15,ticket.created,1.0.0,handled,2026-12-19T21:05:27+00:00,3938,refund €12.50 (missing)
+LR-21,ticket.created,1.0.0,handled,2026-12-19T21:05:30+00:00,2114,pause for 2026-W11 (after cutoff)
+LK-16,ticket.created,1.0.0,handled,2026-12-19T21:05:31+00:00,1283,merged into LK-15 (same order LKO-15)
+LR-22,ticket.created,1.0.0,handled,2026-12-19T21:05:43+00:00,2603,skip for 2026-W11 (after cutoff)
+LR-23,ticket.created,1.0.0,handled,2026-12-19T21:05:54+00:00,2643,swap for 2026-W11 (after cutoff)
+LK-17,ticket.created,1.0.0,handled,2026-12-19T21:05:58+00:00,2321,credit €2.50 (spoiled)
+LR-24,ticket.created,1.0.0,handled,2026-12-19T21:06:07+00:00,3339,skip for 2026-W11 (after cutoff)
+LR-25,ticket.created,1.0.0,handled,2026-12-19T21:06:17+00:00,2429,asked for the new address (none in the ticket)
+LR-26,ticket.created,1.0.0,handled,2026-12-19T21:06:30+00:00,3146,handed to a person: missing: could not find the item's price on LRO-26
+LK-18,ticket.created,1.0.0,handled,2026-12-19T21:06:32+00:00,3175,refund €14.00 (missing)
+LR-27,ticket.created,1.0.0,handled,2026-12-19T21:06:49+00:00,10480,pause for 2026-W11 (after cutoff)
+LR-28,ticket.created,1.0.0,handled,2026-12-19T21:06:52+00:00,1843,skip for 2026-W11 (after cutoff)
+LR-29,ticket.created,1.0.0,handled,2026-12-19T21:07:06+00:00,3691,swap for 2026-W11 (after cutoff)
+LK-19,ticket.created,1.0.0,handled,2026-12-19T21:07:06+00:00,2769,handed to a person: allergy: kitchen must see it
+LR-30,ticket.created,1.0.0,handled,2026-12-19T21:07:16+00:00,2905,skip for 2026-W11 (after cutoff)
+LR-31,ticket.created,1.0.0,handled,2026-12-19T21:07:27+00:00,2242,asked for the new address (none in the ticket)
+LK-20,ticket.created,1.0.0,handled,2026-12-19T21:07:39+00:00,2618,refund €8.00 (missing)
+LR-32,ticket.created,1.0.0,handled,2026-12-19T21:07:40+00:00,3904,handed to a person: missing: could not find the item's price on LRO-32
+LR-33,ticket.created,1.0.0,handled,2026-12-19T21:07:51+00:00,2138,pause for 2026-W11 (after cutoff)
+LR-34,ticket.created,1.0.0,handled,2026-12-19T21:08:05+00:00,4907,skip for 2026-W11 (after cutoff)
+LR-35,ticket.created,1.0.0,handled,2026-12-19T21:08:15+00:00,2755,swap for 2026-W11 (after cutoff)
+LR-36,ticket.created,1.0.0,handled,2026-12-19T21:08:26+00:00,2516,skip for 2026-W11 (after cutoff)
+LR-37,ticket.created,1.0.0,handled,2026-12-19T21:08:37+00:00,1976,asked for the new address (none in the ticket)
+LR-38,ticket.created,1.0.0,handled,2026-12-19T21:08:54+00:00,4345,handed to a person: missing: could not find the item's price on LRO-38
+LR-39,ticket.created,1.0.0,handled,2026-12-19T21:09:06+00:00,7257,pause for 2026-W11 (after cutoff)
+LR-40,ticket.created,1.0.0,handled,2026-12-19T21:09:13+00:00,2305,skip for 2026-W11 (after cutoff)
+LK-26,ticket.created,1.0.0,handled,2026-12-19T21:09:19+00:00,2294,refund €12.50 (missing)
+LR-41,ticket.created,1.0.0,handled,2026-12-19T21:09:25+00:00,2078,swap for 2026-W11 (after cutoff)
+LR-42,ticket.created,1.0.0,handled,2026-12-19T21:09:37+00:00,3031,skip for 2026-W11 (after cutoff)
+LR-43,ticket.created,1.0.0,handled,2026-12-19T21:09:48+00:00,1950,asked for the new address (none in the ticket)
+LK-36,ticket.created,1.0.0,handled,2026-12-19T21:09:52+00:00,2180,credit €9.00 (spoiled)
+LR-44,ticket.created,1.0.0,handled,2026-12-19T21:10:04+00:00,5849,handed to a person: missing: could not find the item's price on LRO-44
+LR-45,ticket.created,1.0.0,handled,2026-12-19T21:10:19+00:00,8659,pause for 2026-W11 (after cutoff)
+LR-46,ticket.created,1.0.0,handled,2026-12-19T21:10:26+00:00,4822,skip for 2026-W11 (after cutoff)
+LR-47,ticket.created,1.0.0,handled,2026-12-19T21:10:37+00:00,3460,swap for 2026-W11 (after cutoff)
+LR-48,ticket.created,1.0.0,handled,2026-12-19T21:10:49+00:00,4714,skip for 2026-W11 (after cutoff)
+LR-49,ticket.created,1.0.0,handled,2026-12-19T21:10:59+00:00,2325,asked for the new address (none in the ticket)
+LR-50,ticket.created,1.0.0,handled,2026-12-19T21:11:12+00:00,4169,handed to a person: missing: could not find the item's price on LRO-50
+LR-51,ticket.created,1.0.0,handled,2026-12-19T21:11:22+00:00,3062,pause for 2026-W11 (after cutoff)
+LK-27,ticket.created,1.0.0,handled,2026-12-19T21:11:34+00:00,3331,refund €12.50 (missing)
+LR-52,ticket.created,1.0.0,handled,2026-12-19T21:11:34+00:00,2934,skip for 2026-W11 (after cutoff)
+LR-53,ticket.created,1.0.0,handled,2026-12-19T21:11:47+00:00,4301,swap for 2026-W11 (after cutoff)
+LR-54,ticket.created,1.0.0,handled,2026-12-19T21:11:57+00:00,2574,skip for 2026-W11 (after cutoff)
+LR-55,ticket.created,1.0.0,handled,2026-12-19T21:12:09+00:00,2641,asked for the new address (none in the ticket)
+LR-56,ticket.created,1.0.0,handled,2026-12-19T21:12:21+00:00,3427,handed to a person: missing: could not find the item's price on LRO-56
+LR-57,ticket.created,1.0.0,handled,2026-12-19T21:12:32+00:00,2639,pause for 2026-W11 (after cutoff)
+LR-58,ticket.created,1.0.0,handled,2026-12-19T21:12:44+00:00,2626,skip for 2026-W11 (after cutoff)
+LR-59,ticket.created,1.0.0,handled,2026-12-19T21:12:56+00:00,3100,swap for 2026-W11 (after cutoff)
+LR-60,ticket.created,1.0.0,handled,2026-12-19T21:13:07+00:00,2089,skip for 2026-W11 (after cutoff)
+LR-61,ticket.created,1.0.0,handled,2026-12-19T21:13:18+00:00,2031,asked for the new address (none in the ticket)
+LR-62,ticket.created,1.0.0,handled,2026-12-19T21:13:33+00:00,4510,handed to a person: missing: could not find the item's price on LRO-62
+LR-63,ticket.created,1.0.0,handled,2026-12-19T21:13:43+00:00,3128,pause for 2026-W11 (after cutoff)
+LK-28,ticket.created,1.0.0,handled,2026-12-19T21:13:47+00:00,2599,refund €12.50 (missing)
+LR-64,ticket.created,1.0.0,handled,2026-12-19T21:13:54+00:00,2988,skip for 2026-W11 (after cutoff)
+LR-65,ticket.created,1.0.0,handled,2026-12-19T21:14:08+00:00,3681,swap for 2026-W11 (after cutoff)
+LR-66,ticket.created,1.0.0,handled,2026-12-19T21:14:19+00:00,3665,skip for 2026-W11 (after cutoff)
+LR-67,ticket.created,1.0.0,handled,2026-12-19T21:14:29+00:00,2171,asked for the new address (none in the ticket)
+LR-68,ticket.created,1.0.0,handled,2026-12-19T21:14:46+00:00,5136,handed to a person: missing: could not find the item's price on LRO-68
+LR-69,ticket.created,1.0.0,handled,2026-12-19T21:14:55+00:00,2268,pause for 2026-W11 (after cutoff)
+LR-70,ticket.created,1.0.0,handled,2026-12-19T21:15:12+00:00,4237,skip for 2026-W11 (after cutoff)
+LR-71,ticket.created,1.0.0,handled,2026-12-19T21:15:18+00:00,2085,swap for 2026-W11 (after cutoff)
+LR-72,ticket.created,1.0.0,handled,2026-12-19T21:15:30+00:00,2696,skip for 2026-W11 (after cutoff)
+LR-73,ticket.created,1.0.0,handled,2026-12-19T21:15:42+00:00,2946,asked for the new address (none in the ticket)
+LR-74,ticket.created,1.0.0,handled,2026-12-19T21:15:53+00:00,2648,handed to a person: missing: could not find the item's price on LRO-74
+LR-75,ticket.created,1.0.0,handled,2026-12-19T21:16:07+00:00,3327,pause for 2026-W11 (after cutoff)
+LK-37,ticket.created,1.0.0,handled,2026-12-19T21:16:08+00:00,7539,credit €9.00 (spoiled)
+LR-76,ticket.created,1.0.0,handled,2026-12-19T21:16:19+00:00,3665,skip for 2026-W11 (after cutoff)
+LR-77,ticket.created,1.0.0,handled,2026-12-19T21:16:31+00:00,4320,swap for 2026-W11 (after cutoff)
+LR-78,ticket.created,1.0.0,handled,2026-12-19T21:16:42+00:00,3813,skip for 2026-W11 (after cutoff)
+LR-79,ticket.created,1.0.0,handled,2026-12-19T21:16:52+00:00,2182,asked for the new address (none in the ticket)
+LR-80,ticket.created,1.0.0,handled,2026-12-19T21:17:07+00:00,4411,handed to a person: missing: could not find the item's price on LRO-80
+LR-81,ticket.created,1.0.0,handled,2026-12-19T21:17:15+00:00,2133,pause for 2026-W11 (after cutoff)
+LR-82,ticket.created,1.0.0,handled,2026-12-19T21:17:29+00:00,3871,skip for 2026-W11 (after cutoff)
+LR-83,ticket.created,1.0.0,handled,2026-12-19T21:17:39+00:00,2504,swap for 2026-W11 (after cutoff)
+LR-84,ticket.created,1.0.0,handled,2026-12-19T21:17:55+00:00,6920,skip for 2026-W11 (after cutoff)
+LR-85,ticket.created,1.0.0,handled,2026-12-19T21:18:04+00:00,3997,asked for the new address (none in the ticket)
+LR-86,ticket.created,1.0.0,handled,2026-12-19T21:18:14+00:00,2870,handed to a person: missing: could not find the item's price on LRO-86
+LR-87,ticket.created,1.0.0,handled,2026-12-19T21:18:26+00:00,3229,pause for 2026-W11 (after cutoff)
+LR-88,ticket.created,1.0.0,handled,2026-12-19T21:18:39+00:00,2093,skip for 2026-W11 (after cutoff)
+LR-89,ticket.created,1.0.0,handled,2026-12-19T21:18:49+00:00,2374,swap for 2026-W11 (after cutoff)
+LK-21,ticket.created,1.0.0,handled,2026-12-19T21:18:50+00:00,2375,refund €12.50 (missing)
+LR-90,ticket.created,1.0.0,handled,2026-12-19T21:19:01+00:00,2506,skip for 2026-W11 (after cutoff)
+LR-91,ticket.created,1.1.0,handled,2026-12-19T21:19:14+00:00,2901,asked for the new address (none in the ticket)
+LK-22,ticket.created,1.1.0,handled,2026-12-19T21:19:24+00:00,3257,refund €18.00 (missing)
+LR-92,ticket.created,1.1.0,handled,2026-12-19T21:19:24+00:00,2841,handed to a person: missing: could not find the item's price on LRO-92
+LR-93,ticket.created,1.1.0,handled,2026-12-19T21:19:35+00:00,2121,pause for 2026-W11 (after cutoff)
+LR-94,ticket.created,1.1.0,handled,2026-12-19T21:19:49+00:00,3867,skip for 2026-W11 (after cutoff)
+LK-23,ticket.created,1.1.0,handled,2026-12-19T21:19:57+00:00,2546,refund €14.00 (spoiled)
+LR-95,ticket.created,1.1.0,handled,2026-12-19T21:19:59+00:00,2601,swap for 2026-W11 (after cutoff)
+LR-96,ticket.created,1.1.0,handled,2026-12-19T21:20:12+00:00,3680,skip for 2026-W11 (after cutoff)
+LR-97,ticket.created,1.1.0,handled,2026-12-19T21:20:27+00:00,3875,asked for the new address (none in the ticket)
+LK-24,ticket.created,1.1.0,handled,2026-12-19T21:20:33+00:00,2455,refund €12.50 (missing)
+LR-98,ticket.created,1.1.0,handled,2026-12-19T21:20:42+00:00,6605,handed to a person: missing: could not find the item's price on LRO-98
+LR-99,ticket.created,1.1.0,handled,2026-12-19T21:20:51+00:00,4157,pause for 2026-W11 (after cutoff)
+LR-100,ticket.created,1.1.0,handled,2026-12-19T21:21:02+00:00,3257,skip for 2026-W11 (after cutoff)
+LK-25,ticket.created,1.1.0,handled,2026-12-19T21:21:06+00:00,1983,no money moved: no money rule applies
+LR-101,ticket.created,1.1.0,handled,2026-12-19T21:21:12+00:00,2414,swap for 2026-W11 (after cutoff)
+LR-102,ticket.created,1.1.0,handled,2026-12-19T21:21:26+00:00,3916,skip for 2026-W11 (after cutoff)
+LR-103,ticket.created,1.1.0,handled,2026-12-19T21:21:38+00:00,4922,asked for the new address (none in the ticket)
+LR-104,ticket.created,1.1.0,handled,2026-12-19T21:21:48+00:00,3172,handed to a person: missing: could not find the item's price on LRO-104
+LR-105,ticket.created,1.1.0,handled,2026-12-19T21:22:03+00:00,5007,pause for 2026-W11 (after cutoff)
+LR-106,ticket.created,1.1.0,handled,2026-12-19T21:22:13+00:00,2772,skip for 2026-W11 (after cutoff)
+LR-107,ticket.created,1.1.0,handled,2026-12-19T21:22:25+00:00,3444,swap for 2026-W11 (after cutoff)
+LR-108,ticket.created,1.1.0,handled,2026-12-19T21:22:38+00:00,4775,skip for 2026-W11 (after cutoff)
+LR-109,ticket.created,1.1.0,handled,2026-12-19T21:22:48+00:00,2876,asked for the new address (none in the ticket)
+LR-110,ticket.created,1.1.0,handled,2026-12-19T21:22:59+00:00,3111,handed to a person: missing: could not find the item's price on LRO-110
+LR-111,ticket.created,1.1.0,handled,2026-12-19T21:23:11+00:00,3352,pause for 2026-W11 (after cutoff)
+LR-112,ticket.created,1.1.0,handled,2026-12-19T21:23:22+00:00,3060,skip for 2026-W11 (after cutoff)
+LR-113,ticket.created,1.1.0,handled,2026-12-19T21:23:33+00:00,2515,swap for 2026-W11 (after cutoff)
+LR-114,ticket.created,1.1.0,handled,2026-12-19T21:23:45+00:00,2307,skip for 2026-W11 (after cutoff)
+LK-29,ticket.created,1.1.0,handled,2026-12-19T21:23:55+00:00,3624,refund €12.50 (missing)
+LR-115,ticket.created,1.1.0,handled,2026-12-19T21:23:57+00:00,1689,asked for the new address (none in the ticket)
+LR-116,ticket.created,1.1.0,handled,2026-12-19T21:24:12+00:00,5735,handed to a person: missing: could not find the item's price on LRO-116
+LR-117,ticket.created,1.1.0,handled,2026-12-19T21:24:20+00:00,2568,pause for 2026-W11 (after cutoff)
+LR-118,ticket.created,1.1.0,handled,2026-12-19T21:24:33+00:00,4060,skip for 2026-W11 (after cutoff)
+LR-119,ticket.created,1.1.0,handled,2026-12-19T21:24:44+00:00,2344,swap for 2026-W11 (after cutoff)
+LR-120,ticket.created,1.1.0,handled,2026-12-19T21:24:55+00:00,2847,skip for 2026-W11 (after cutoff)
+LR-121,ticket.created,1.1.0,handled,2026-12-19T21:25:08+00:00,3760,asked for the new address (none in the ticket)
+LR-122,ticket.created,1.1.0,handled,2026-12-19T21:25:20+00:00,3498,handed to a person: missing: could not find the item's price on LRO-122
+LR-123,ticket.created,1.1.0,handled,2026-12-19T21:25:31+00:00,3401,pause for 2026-W11 (after cutoff)
+LR-124,ticket.created,1.1.0,handled,2026-12-19T21:25:45+00:00,5531,skip for 2026-W11 (after cutoff)
+LR-125,ticket.created,1.1.0,handled,2026-12-19T21:26:02+00:00,11402,swap for 2026-W11 (after cutoff)
+LR-126,ticket.created,1.1.0,handled,2026-12-19T21:26:10+00:00,5608,skip for 2026-W11 (after cutoff)
+LK-30,ticket.created,1.1.0,handled,2026-12-19T21:26:10+00:00,3208,refund €12.50 (missing)
+LR-127,ticket.created,1.1.0,handled,2026-12-19T21:26:17+00:00,2739,asked for the new address (none in the ticket)
+LR-128,ticket.created,1.1.0,handled,2026-12-19T21:26:31+00:00,4353,handed to a person: missing: could not find the item's price on LRO-128
+LR-129,ticket.created,1.1.0,handled,2026-12-19T21:26:41+00:00,3112,pause for 2026-W11 (after cutoff)
+LR-130,ticket.created,1.1.0,handled,2026-12-19T21:26:55+00:00,5028,skip for 2026-W11 (after cutoff)
+LR-131,ticket.created,1.1.0,handled,2026-12-19T21:27:07+00:00,3458,swap for 2026-W11 (after cutoff)
+LK-38,ticket.created,1.1.0,handled,2026-12-19T21:27:18+00:00,3051,refund €9.00 (spoiled)
+LR-132,ticket.created,1.1.0,handled,2026-12-19T21:27:18+00:00,2812,skip for 2026-W11 (after cutoff)
+LR-133,ticket.created,1.1.0,handled,2026-12-19T21:27:29+00:00,2347,asked for the new address (none in the ticket)
+LR-134,ticket.created,1.1.0,handled,2026-12-19T21:27:43+00:00,5239,handed to a person: missing: could not find the item's price on LRO-134
+LR-135,ticket.created,1.1.0,handled,2026-12-19T21:27:54+00:00,4489,pause for 2026-W11 (after cutoff)
+LR-136,ticket.created,1.1.0,handled,2026-12-19T21:28:06+00:00,3584,skip for 2026-W11 (after cutoff)
+LR-137,ticket.created,1.1.0,handled,2026-12-19T21:28:16+00:00,2597,swap for 2026-W11 (after cutoff)
+LK-31,ticket.created,1.1.0,handled,2026-12-19T21:28:23+00:00,2374,refund €12.50 (missing)
+LR-138,ticket.created,1.1.0,handled,2026-12-19T21:28:26+00:00,1968,skip for 2026-W11 (after cutoff)
+LR-139,ticket.created,1.1.0,handled,2026-12-19T21:28:42+00:00,5029,asked for the new address (none in the ticket)
+LR-140,ticket.created,1.1.0,handled,2026-12-19T21:28:51+00:00,2831,handed to a person: missing: could not find the item's price on LRO-140
+LR-141,ticket.created,1.1.0,handled,2026-12-19T21:29:04+00:00,3956,pause for 2026-W11 (after cutoff)
+LR-142,ticket.created,1.1.0,handled,2026-12-19T21:29:15+00:00,3143,skip for 2026-W11 (after cutoff)
+LR-143,ticket.created,1.1.0,handled,2026-12-19T21:29:26+00:00,2675,swap for 2026-W11 (after cutoff)
+LR-144,ticket.created,1.1.0,handled,2026-12-19T21:29:37+00:00,2756,skip for 2026-W11 (after cutoff)
+LR-145,ticket.created,1.1.0,handled,2026-12-19T21:29:50+00:00,3899,asked for the new address (none in the ticket)
+LR-146,ticket.created,1.1.0,handled,2026-12-19T21:30:01+00:00,3037,handed to a person: missing: could not find the item's price on LRO-146
+LR-147,ticket.created,1.1.0,handled,2026-12-19T21:30:15+00:00,4230,pause for 2026-W11 (after cutoff)
+LR-148,ticket.created,1.1.0,handled,2026-12-19T21:30:28+00:00,5295,skip for 2026-W11 (after cutoff)
+LR-149,ticket.created,1.1.0,handled,2026-12-19T21:30:37+00:00,3474,swap for 2026-W11 (after cutoff)
+LK-32,ticket.created,1.1.0,handled,2026-12-19T21:30:38+00:00,3698,refund €12.50 (missing)
+LR-150,ticket.created,1.1.0,handled,2026-12-19T21:30:49+00:00,3310,skip for 2026-W11 (after cutoff)
+LR-151,ticket.created,1.1.0,handled,2026-12-19T21:30:59+00:00,2349,asked for the new address (none in the ticket)
+LR-152,ticket.created,1.1.0,handled,2026-12-19T21:31:12+00:00,3471,handed to a person: missing: could not find the item's price on LRO-152
+LR-153,ticket.created,1.1.0,handled,2026-12-19T21:31:23+00:00,2777,pause for 2026-W11 (after cutoff)
+LR-154,ticket.created,1.1.0,handled,2026-12-19T21:31:34+00:00,2518,skip for 2026-W11 (after cutoff)
+LR-155,ticket.created,1.1.0,handled,2026-12-19T21:31:46+00:00,2596,swap for 2026-W11 (after cutoff)
+LR-156,ticket.created,1.1.0,handled,2026-12-19T21:31:58+00:00,2718,skip for 2026-W11 (after cutoff)
+LR-157,ticket.created,1.1.0,handled,2026-12-19T21:32:12+00:00,5486,asked for the new address (none in the ticket)
+LR-158,ticket.created,1.1.0,handled,2026-12-19T21:32:21+00:00,2710,handed to a person: missing: could not find the item's price on LRO-158
+LR-159,ticket.created,1.1.0,handled,2026-12-19T21:32:32+00:00,2189,pause for 2026-W11 (after cutoff)
+LR-160,ticket.created,1.1.0,handled,2026-12-19T21:32:45+00:00,2848,skip for 2026-W11 (after cutoff)
+LW-1,ticket.created,1.1.0,handled,2026-12-19T21:32:49+00:00,1400,asked for the new address (none in the ticket)
+LK-33,ticket.created,1.1.0,handled,2026-12-19T21:32:51+00:00,2892,refund €12.50 (missing)
+LW-2,ticket.created,1.1.0,handled,2026-12-19T21:32:54+00:00,3471,handed to a person: missing: could not find the item's price on LWO-2
+LR-161,ticket.created,1.1.0,handled,2026-12-19T21:32:57+00:00,2623,swap for 2026-W11 (after cutoff)
+LW-3,ticket.created,1.1.0,handled,2026-12-19T21:32:57+00:00,2109,pause for 2026-W11 (after cutoff)
+LW-4,ticket.created,1.1.0,handled,2026-12-19T21:32:59+00:00,1722,skip for 2026-W11 (after cutoff)
+LW-5,ticket.created,1.1.0,handled,2026-12-19T21:33:56+00:00,55953,swap for 2026-W11 (after cutoff)
+LR-163,ticket.created,1.1.0,handled,2026-12-19T21:33:59+00:00,34074,asked for the new address (none in the ticket)
+LW-6,ticket.created,1.1.0,handled,2026-12-19T21:34:00+00:00,46303,skip for 2026-W11 (after cutoff)
+LW-12,ticket.created,1.1.0,handled,2026-12-19T21:34:01+00:00,32320,skip for 2026-W11 (after cutoff)
+LW-10,ticket.created,1.1.0,handled,2026-12-19T21:34:01+00:00,38420,skip for 2026-W11 (after cutoff)
+LW-11,ticket.created,1.1.0,handled,2026-12-19T21:34:01+00:00,35672,swap for 2026-W11 (after cutoff)
+LW-7,ticket.created,1.1.0,handled,2026-12-19T21:34:01+00:00,43776,asked for the new address (none in the ticket)
+LW-9,ticket.created,1.1.0,handled,2026-12-19T21:34:02+00:00,42426,pause for 2026-W11 (after cutoff)
+LR-164,ticket.created,1.1.0,handled,2026-12-19T21:34:02+00:00,25635,handed to a person: missing: could not find the item's price on LRO-164
+LR-165,ticket.created,1.1.0,handled,2026-12-19T21:34:03+00:00,14258,pause for 2026-W11 (after cutoff)
+LW-8,ticket.created,1.1.0,handled,2026-12-19T21:34:03+00:00,45192,handed to a person: missing: could not find the item's price on LWO-8
+LR-162,ticket.created,1.1.0,handled,2026-12-19T21:34:03+00:00,47004,skip for 2026-W11 (after cutoff)
+LW-13,ticket.created,1.1.0,handled,2026-12-19T21:34:04+00:00,6383,asked for the new address (none in the ticket)
+LR-166,ticket.created,1.1.0,handled,2026-12-19T21:34:06+00:00,5539,skip for 2026-W11 (after cutoff)
+LW-15,ticket.created,1.1.0,handled,2026-12-19T21:34:09+00:00,6295,pause for 2026-W11 (after cutoff)
+LW-14,ticket.created,1.1.0,handled,2026-12-19T21:34:10+00:00,7740,handed to a person: missing: could not find the item's price on LWO-14
+LW-16,ticket.created,1.1.0,handled,2026-12-19T21:34:10+00:00,6582,skip for 2026-W11 (after cutoff)
+LW-19,ticket.created,1.1.0,handled,2026-12-19T21:34:11+00:00,6106,asked for the new address (none in the ticket)
+LW-17,ticket.created,1.1.0,handled,2026-12-19T21:34:12+00:00,7317,swap for 2026-W11 (after cutoff)
+LW-18,ticket.created,1.1.0,handled,2026-12-19T21:34:12+00:00,7556,skip for 2026-W11 (after cutoff)
+LK-39,ticket.created,1.1.0,handled,2026-12-19T21:34:14+00:00,7940,refund €9.00 (spoiled)
+LW-21,ticket.created,1.1.0,handled,2026-12-19T21:34:16+00:00,8318,pause for 2026-W11 (after cutoff)
+LW-20,ticket.created,1.1.0,handled,2026-12-19T21:34:17+00:00,9695,handed to a person: missing: could not find the item's price on LWO-20
+LW-22,ticket.created,1.1.0,handled,2026-12-19T21:34:18+00:00,8108,skip for 2026-W11 (after cutoff)
+LW-23,ticket.created,1.1.0,handled,2026-12-19T21:34:18+00:00,7851,swap for 2026-W11 (after cutoff)
+LW-25,ticket.created,1.1.0,handled,2026-12-19T21:34:19+00:00,6798,asked for the new address (none in the ticket)
+LW-24,ticket.created,1.1.0,handled,2026-12-19T21:34:19+00:00,8129,skip for 2026-W11 (after cutoff)
+LR-167,ticket.created,1.1.0,handled,2026-12-19T21:34:20+00:00,7576,swap for 2026-W11 (after cutoff)
+LW-27,ticket.created,1.1.0,handled,2026-12-19T21:34:21+00:00,7656,pause for 2026-W11 (after cutoff)
+LW-26,ticket.created,1.1.0,handled,2026-12-19T21:34:22+00:00,8393,handed to a person: missing: could not find the item's price on LWO-26
+LW-28,ticket.created,1.1.0,handled,2026-12-19T21:34:22+00:00,5848,skip for 2026-W11 (after cutoff)
+LW-29,ticket.created,1.1.0,handled,2026-12-19T21:34:23+00:00,4253,swap for 2026-W11 (after cutoff)
+LR-168,ticket.created,1.1.0,handled,2026-12-19T21:34:28+00:00,4375,skip for 2026-W11 (after cutoff)
+LR-169,ticket.created,1.1.0,handled,2026-12-19T21:34:38+00:00,1925,asked for the new address (none in the ticket)
+LR-170,ticket.created,1.1.0,handled,2026-12-19T21:34:50+00:00,2607,handed to a person: missing: could not find the item's price on LRO-170
+LR-171,ticket.created,1.1.0,handled,2026-12-19T21:35:03+00:00,3814,pause for 2026-W11 (after cutoff)
+LK-34,ticket.created,1.1.0,handled,2026-12-19T21:35:14+00:00,3219,refund €12.50 (missing)
+LR-172,ticket.created,1.1.0,handled,2026-12-19T21:35:14+00:00,3053,skip for 2026-W11 (after cutoff)
+LR-173,ticket.created,1.1.0,handled,2026-12-19T21:35:24+00:00,2178,swap for 2026-W11 (after cutoff)
+LR-174,ticket.created,1.1.0,handled,2026-12-19T21:35:36+00:00,2393,skip for 2026-W11 (after cutoff)
+LR-175,ticket.created,1.1.0,handled,2026-12-19T21:35:47+00:00,1755,asked for the new address (none in the ticket)
+LR-176,ticket.created,1.1.0,handled,2026-12-19T21:36:00+00:00,2542,handed to a person: missing: could not find the item's price on LRO-176
+LR-177,ticket.created,1.1.0,handled,2026-12-19T21:36:11+00:00,2386,pause for 2026-W11 (after cutoff)
+LK-35,ticket.created,1.1.0,handled,2026-12-19T21:36:21+00:00,4444,refund €12.50 (missing)
+LR-178,ticket.created,1.1.0,handled,2026-12-19T21:36:23+00:00,2150,skip for 2026-W11 (after cutoff)
+LR-179,ticket.created,1.1.0,handled,2026-12-19T21:36:35+00:00,2425,swap for 2026-W11 (after cutoff)
+LR-180,ticket.created,1.1.0,handled,2026-12-19T21:36:46+00:00,2420,skip for 2026-W11 (after cutoff)
+LR-181,ticket.created,1.1.0,handled,2026-12-19T21:36:57+00:00,1834,asked for the new address (none in the ticket)
+LR-182,ticket.created,1.1.0,handled,2026-12-19T21:37:10+00:00,2612,handed to a person: missing: could not find the item's price on LRO-182
+LR-183,ticket.created,1.1.0,handled,2026-12-19T21:37:21+00:00,2121,pause for 2026-W11 (after cutoff)
+LK-40,ticket.created,1.1.0,handled,2026-12-19T21:37:26+00:00,2088,refund €9.00 (spoiled)
+LR-184,ticket.created,1.1.0,handled,2026-12-19T21:37:34+00:00,2904,skip for 2026-W11 (after cutoff)
+LR-185,ticket.created,1.1.0,handled,2026-12-19T21:37:48+00:00,2656,swap for 2026-W11 (after cutoff)
+LR-186,ticket.created,1.1.0,handled,2026-12-19T21:37:59+00:00,2048,skip for 2026-W11 (after cutoff)
+LR-187,ticket.created,1.1.0,handled,2026-12-19T21:38:14+00:00,4858,asked for the new address (none in the ticket)
+LR-188,ticket.created,1.1.0,handled,2026-12-19T21:38:24+00:00,2791,handed to a person: missing: could not find the item's price on LRO-188
+LR-189,ticket.created,1.1.0,handled,2026-12-19T21:38:35+00:00,2407,pause for 2026-W11
+LR-190,ticket.created,1.1.0,handled,2026-12-19T21:38:52+00:00,2764,skip for 2026-W11
+LR-191,ticket.created,1.1.0,handled,2026-12-19T21:39:11+00:00,2662,swap for 2026-W11
+LR-192,ticket.created,1.1.0,handled,2026-12-19T21:39:13+00:00,2506,skip for 2026-W11
+LR-193,ticket.created,1.1.0,handled,2026-12-19T21:39:22+00:00,2841,asked for the new address (none in the ticket)
+LR-194,ticket.created,1.1.0,handled,2026-12-19T21:39:33+00:00,2729,handed to a person: missing: could not find the item's price on LRO-194
+LR-195,ticket.created,1.1.0,handled,2026-12-19T21:39:45+00:00,2312,pause for 2026-W11
+LR-196,ticket.created,1.1.0,handled,2026-12-19T21:39:56+00:00,2328,skip for 2026-W11
+LR-197,ticket.created,1.1.0,handled,2026-12-19T21:40:10+00:00,4205,swap for 2026-W11
+LR-198,ticket.created,1.1.0,handled,2026-12-19T21:40:30+00:00,12287,skip for 2026-W11
+LR-199,ticket.created,1.1.0,handled,2026-12-19T21:40:32+00:00,2809,asked for the new address (none in the ticket)
+LR-200,ticket.created,1.1.0,handled,2026-12-19T21:40:45+00:00,3976,handed to a person: missing: could not find the item's price on LRO-200
+again-LK-1,ticket.created,1.1.0,handled,2026-12-19T21:42:00+00:00,2607,refund €12.50 (missing)
+again-LK-4,ticket.created,1.1.0,handled,2026-12-19T21:42:01+00:00,2063,no money moved: amount unknown
+again-LK-2,ticket.created,1.1.0,handled,2026-12-19T21:42:01+00:00,2906,refund €14.00 (spoiled)
+again-LK-10,ticket.created,1.1.0,handled,2026-12-19T21:42:03+00:00,3488,refund €12.50 (missing)
+again-LK-11,ticket.created,1.1.0,handled,2026-12-19T21:42:05+00:00,2130,refund €4.00 (missing)
+again-LK-13,ticket.created,1.1.0,deferred,2026-12-19T21:42:06+00:00,2451,approval requested for refund €25.00 (ap_1)
+again-LK-18,ticket.created,1.1.0,handled,2026-12-19T21:42:07+00:00,2020,refund €14.00 (missing)
+again-LK-21,ticket.created,1.1.0,handled,2026-12-19T21:42:07+00:00,1795,refund €12.50 (missing)
+again-LK-22,ticket.created,1.1.0,handled,2026-12-19T21:42:08+00:00,2110,refund €18.00 (missing)
+again-LR-30,ticket.created,1.1.0,handled,2026-12-19T21:42:11+00:00,4175,skip for 2026-W11
+again-LR-77,ticket.created,1.1.0,handled,2026-12-19T21:42:12+00:00,4237,swap for 2026-W11
+again-LW-5,ticket.created,1.1.0,handled,2026-12-19T21:42:12+00:00,4260,swap for 2026-W11

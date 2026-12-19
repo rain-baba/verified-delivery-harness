@@ -11,7 +11,7 @@ Two products went through it:
   (`policy.py`). Run 3 scored 84.
 - **Larkspur Pantry box desk** (final). The full pipeline: discover, mold (builder model), product repository
   and commits under the harness's own identity, held-out checks (examiner model, different vendor), gate,
-  release, change-over to a new version. Run 5 scored 89.
+  release, change-over to a new version. Run 8 scored 92 (run 5: 89).
 
 `CLAIMS.md` lists what the files here prove and what is not built or did not work.
 
@@ -50,7 +50,7 @@ models are used, both through OpenRouter, each for one stage:
 | --- | --- | --- |
 | plan (mold from the interviews) | `deepseek/deepseek-v4.1-flash-1214` (builder) | low cost per call; `check_models.py` confirms it answers before a run |
 | check (examiner writes test cases from the mold) | `mistralai/mistral-5-flash` (examiner) | a different vendor from the builder, so the checks are not written by the model that wrote the mold |
-| plan, retry | the examiner model | used only when the builder returns nothing (it did in runs 4 and 5) |
+| plan, retry | the examiner model | used only when the builder returns nothing (it did in runs 4 and 5; not in runs 7 and 8) |
 
 Money, dates, cutoffs and approvals are never decided by a model. Spend is capped at $1 per run
 (`RUN_BUDGET_USD`, `factory.chat`). Every model call is in `ledger/` with tokens, cost and time.
@@ -63,10 +63,10 @@ Money, dates, cutoffs and approvals are never decided by a model. Spend is cappe
 | Routing stages to models | `factory.py` (`BUILDER_MODEL`, `EXAMINER_MODEL`, `build_mold`, `write_checks`); `DESIGN.md` |
 | Checks and the gate | `factory.py` (`write_checks`, `run_gate`); checks in `examiner/` (this repository, outside the product repository); results in `gate/` |
 | Deploying, serving traffic, switching versions | `larkspur.py` (`build`, `change`, `_process`), `harness.py` (`Desk.deliver`, relay loop) |
-| Discovery transcripts | `conversations/larkspur-run5-01a28f4f.jsonl` (best run), `conversations/larkspur-run4-01a28e7c.jsonl`, `conversations/halden-order-1.jsonl` |
-| Molds | `molds/larkspur-box-desk/run5-01a28f4f/` (v1 and v2, markdown and JSON) |
+| Discovery transcripts | `conversations/larkspur-run8-01a29019.jsonl` (best run), runs 7, 5 and 4 in the same folder, `conversations/halden-order-1.jsonl` |
+| Molds | `molds/larkspur-box-desk/run8-01a29019/` (best run, v1 and v2, markdown and JSON); one folder per run |
 | Ledger | `ledger/larkspur-box-desk.jsonl` (one line per stage and model call, with run id), `ledger/halden-trail.jsonl` |
-| Deliveries | `deliveries/larkspur-run5.csv`, `deliveries/larkspur-run4.csv`, `deliveries/halden-trail-run3.csv` |
+| Deliveries | `deliveries/larkspur-run8.csv` (best run), one file per run, `deliveries/halden-trail-run3.csv` |
 | Releases, results, claims | `RELEASES.md`, `RESULTS.md` (figures from `results/*.json`), `CLAIMS.md` |
 
 ## Files

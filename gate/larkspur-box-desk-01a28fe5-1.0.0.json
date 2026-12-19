@@ -1,0 +1,427 @@
+{
+ "product": "larkspur-box-desk",
+ "version": "1.0.0",
+ "t": "2026-12-19T20:04:35+00:00",
+ "checks": 18,
+ "passed": 0,
+ "blocking": [
+  "C12"
+ ],
+ "released": false,
+ "results": [
+  {
+   "id": "C1",
+   "rule_id": "M1",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "17:00 applies this Saturday; 19:00 applies following week; ignore outdated 48-hour page.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "M3",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Offer only Tuesday, Thursday or Saturday delivery days.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "M4",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "hand_off",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "allergy: kitchen must see it"
+    ]
+   },
+   "expect": {
+    "action": "Refuse the swap and tell the customer it contains their declared allergen.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "M5",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Merge the second ticket into the first and apply only one skip.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "M6",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Resolve the request and reply to the customer the same day.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "M7",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "refund",
+    "amount": 24.0,
+    "needs_approval": false,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "Refund \u20ac24 to the card at the meal's price.",
+    "amount": 24,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "M7",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "credit",
+    "amount": 12.0,
+    "needs_approval": false,
+    "rules": [
+     "spoiled"
+    ]
+   },
+   "expect": {
+    "action": "Give \u20ac12 store credit for photographed lasagne; ask for soup photo and move no money for it.",
+    "amount": 12,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "M8",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "refund",
+    "amount": 300.0,
+    "needs_approval": true,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "Hold the \u20ac300.00 refund until Aoife approves it in #accounts.",
+    "amount": 300,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C9",
+   "rule_id": "D1",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Use 'pending customer' while waiting and 'closed' when finished.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C10",
+   "rule_id": "D2",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Ask for the new address and hold the ticket as pending customer.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C11",
+   "rule_id": "D3",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "refund",
+    "amount": 300.0,
+    "needs_approval": true,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "Record the decision once and issue only one \u20ac300 refund.",
+    "amount": 300,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C12",
+   "rule_id": "D4",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": true,
+   "got": {
+    "action": "refund",
+    "amount": 40.0,
+    "needs_approval": false,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "Check payment status before any retry or re-refund.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C13",
+   "rule_id": "D5",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "refund",
+    "amount": 72.0,
+    "needs_approval": false,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "Refund \u20ac72 meal price to card; do not refund the \u20ac8 delivery fee.",
+    "amount": 72,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C14",
+   "rule_id": "D6",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Hand off to #customer-care.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C15",
+   "rule_id": "D7",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Pause the next two delivery weeks after the request, subject to packing cutoffs.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C16",
+   "rule_id": "D8",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "Skip the first delivery day in the following calendar week, subject to cutoffs.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C17",
+   "rule_id": "D9",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "hand_off",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "office orders go to Tomas"
+    ]
+   },
+   "expect": {
+    "action": "Refund \u20ac30 to card under the same rules; send the office invoice to accounts.",
+    "amount": 30,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C18",
+   "rule_id": "D10",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "hand_off",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "allergy: kitchen must see it"
+    ]
+   },
+   "expect": {
+    "action": "Escalate to kitchen/team for review; do not close without the team.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

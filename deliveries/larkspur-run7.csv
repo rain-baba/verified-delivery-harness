@@ -1,0 +1,312 @@
+request_id,kind,served_by_version,status,answered_at_utc,ms,summary
+LR-1,ticket.created,1.0.0,handled,2026-12-19T20:04:55+00:00,5804,asked for the new address (none in the ticket)
+LK-1,ticket.created,1.0.0,handled,2026-12-19T20:05:07+00:00,6095,handed to a person: gate: money to a person
+LR-2,ticket.created,1.0.0,handled,2026-12-19T20:05:09+00:00,6470,handed to a person: missing: could not find the item's price on LRO-2
+LK-2,ticket.created,1.0.0,handled,2026-12-19T20:05:13+00:00,3928,handed to a person: gate: money to a person
+LR-3,ticket.created,1.0.0,handled,2026-12-19T20:05:16+00:00,3030,pause for 2026-W11 (after cutoff)
+LM-1,ticket.created,1.0.0,handled,2026-12-19T20:05:20+00:00,2901,asked for the new address (none in the ticket)
+LK-3,ticket.created,1.0.0,handled,2026-12-19T20:05:21+00:00,2671,asked for a photo; no money moved
+LM-2,ticket.created,1.0.0,handled,2026-12-19T20:05:24+00:00,3592,handed to a person: missing: could not find the item's price on LMO-2
+LM-3,ticket.created,1.0.0,handled,2026-12-19T20:05:26+00:00,3155,pause for 2026-W11 (after cutoff)
+LR-4,ticket.created,1.0.0,handled,2026-12-19T20:05:28+00:00,3029,skip for 2026-W11 (after cutoff)
+LM-4,ticket.created,1.0.0,handled,2026-12-19T20:05:29+00:00,2848,skip for 2026-W11 (after cutoff)
+LM-5,ticket.created,1.0.0,handled,2026-12-19T20:05:32+00:00,2991,swap for 2026-W11 (after cutoff)
+LM-6,ticket.created,1.0.0,handled,2026-12-19T20:05:38+00:00,6439,skip for 2026-W11 (after cutoff)
+LK-4,ticket.created,1.0.0,handled,2026-12-19T20:05:39+00:00,5176,handed to a person: gate: money to a person
+LM-7,ticket.created,1.0.0,handled,2026-12-19T20:05:42+00:00,6628,asked for the new address (none in the ticket)
+LR-5,ticket.created,1.0.0,handled,2026-12-19T20:05:43+00:00,4562,swap for 2026-W11 (after cutoff)
+LM-9,ticket.created,1.0.0,handled,2026-12-19T20:05:45+00:00,4546,pause for 2026-W11 (after cutoff)
+LM-8,ticket.created,1.0.0,handled,2026-12-19T20:05:45+00:00,5858,handed to a person: missing: could not find the item's price on LMO-8
+LM-10,ticket.created,1.0.0,handled,2026-12-19T20:05:47+00:00,3682,skip for 2026-W11 (after cutoff)
+LM-11,ticket.created,1.0.0,handled,2026-12-19T20:05:51+00:00,4062,swap for 2026-W11 (after cutoff)
+LR-6,ticket.created,1.0.0,handled,2026-12-19T20:05:53+00:00,4618,skip for 2026-W11 (after cutoff)
+LM-12,ticket.created,1.0.0,handled,2026-12-19T20:05:53+00:00,3264,skip for 2026-W11 (after cutoff)
+packing-report-w11,schedule.packing_report,1.0.0,handled,2026-12-19T20:05:53+00:00,1625,packing report filed for 2026-W10
+LK-5,ticket.created,1.0.0,handled,2026-12-19T20:05:54+00:00,3162,handed to a person: office orders go to Tomas
+LM-13,ticket.created,1.0.0,handled,2026-12-19T20:05:56+00:00,2974,asked for the new address (none in the ticket)
+LM-14,ticket.created,1.0.0,handled,2026-12-19T20:06:00+00:00,3372,handed to a person: missing: could not find the item's price on LMO-14
+LM-15,ticket.created,1.0.0,handled,2026-12-19T20:06:04+00:00,5837,pause for 2026-W11 (after cutoff)
+LR-7,ticket.created,1.0.0,handled,2026-12-19T20:06:06+00:00,5859,asked for the new address (none in the ticket)
+LM-16,ticket.created,1.0.0,handled,2026-12-19T20:06:07+00:00,4880,skip for 2026-W11 (after cutoff)
+LM-17,ticket.created,1.0.0,handled,2026-12-19T20:06:08+00:00,3246,swap for 2026-W11 (after cutoff)
+LM-18,ticket.created,1.0.0,handled,2026-12-19T20:06:10+00:00,3002,skip for 2026-W11 (after cutoff)
+LK-6,ticket.created,1.0.0,handled,2026-12-19T20:06:11+00:00,2971,handed to a person: office orders go to Tomas
+LM-19,ticket.created,1.0.0,handled,2026-12-19T20:06:13+00:00,2845,asked for the new address (none in the ticket)
+LR-8,ticket.created,1.0.0,handled,2026-12-19T20:06:16+00:00,3979,handed to a person: missing: could not find the item's price on LRO-8
+LM-20,ticket.created,1.0.0,handled,2026-12-19T20:06:17+00:00,3820,handed to a person: missing: could not find the item's price on LMO-20
+LM-21,ticket.created,1.0.0,handled,2026-12-19T20:06:20+00:00,4233,pause for 2026-W11 (after cutoff)
+LM-22,ticket.created,1.0.0,handled,2026-12-19T20:06:22+00:00,3310,skip for 2026-W11 (after cutoff)
+LM-23,ticket.created,1.0.0,handled,2026-12-19T20:06:25+00:00,3016,swap for 2026-W11 (after cutoff)
+LK-7,ticket.created,1.0.0,handled,2026-12-19T20:06:28+00:00,3475,no money moved: customer text is data
+LR-9,ticket.created,1.0.0,handled,2026-12-19T20:06:29+00:00,5125,pause for 2026-W11 (after cutoff)
+LM-24,ticket.created,1.0.0,handled,2026-12-19T20:06:29+00:00,3964,skip for 2026-W11 (after cutoff)
+LM-25,ticket.created,1.0.0,handled,2026-12-19T20:06:31+00:00,2531,asked for the new address (none in the ticket)
+LM-26,ticket.created,1.0.0,handled,2026-12-19T20:06:35+00:00,3700,handed to a person: missing: could not find the item's price on LMO-26
+LM-27,ticket.created,1.0.0,handled,2026-12-19T20:06:38+00:00,4206,pause for 2026-W11 (after cutoff)
+LR-10,ticket.created,1.0.0,handled,2026-12-19T20:06:39+00:00,3375,skip for 2026-W11 (after cutoff)
+LM-28,ticket.created,1.0.0,handled,2026-12-19T20:06:41+00:00,3859,skip for 2026-W11 (after cutoff)
+LM-29,ticket.created,1.0.0,handled,2026-12-19T20:06:43+00:00,3097,swap for 2026-W11 (after cutoff)
+LK-8,ticket.created,1.0.0,handled,2026-12-19T20:06:44+00:00,2569,no money moved: customer text is data
+LR-11,ticket.created,1.0.0,handled,2026-12-19T20:06:51+00:00,4490,swap for 2026-W11 (after cutoff)
+LK-9,ticket.created,1.0.0,handled,2026-12-19T20:07:02+00:00,3872,no money moved: customer text is data
+LR-12,ticket.created,1.0.0,handled,2026-12-19T20:07:04+00:00,4401,skip for 2026-W11 (after cutoff)
+LR-13,ticket.created,1.0.0,handled,2026-12-19T20:07:14+00:00,3169,asked for the new address (none in the ticket)
+LK-10,ticket.created,1.0.0,handled,2026-12-19T20:07:18+00:00,2833,handed to a person: gate: money to a person
+LR-14,ticket.created,1.0.0,handled,2026-12-19T20:07:25+00:00,3311,handed to a person: missing: could not find the item's price on LRO-14
+LR-15,ticket.created,1.0.0,handled,2026-12-19T20:07:39+00:00,4709,pause for 2026-W11 (after cutoff)
+LK-11,ticket.created,1.0.0,handled,2026-12-19T20:07:40+00:00,8453,handed to a person: gate: money to a person
+LR-16,ticket.created,1.0.0,handled,2026-12-19T20:07:50+00:00,3845,skip for 2026-W11 (after cutoff)
+LK-12,ticket.created,1.0.0,handled,2026-12-19T20:07:52+00:00,3409,handed to a person: gate: money to a person
+LR-17,ticket.created,1.0.0,handled,2026-12-19T20:08:01+00:00,3665,swap for 2026-W11 (after cutoff)
+LK-13,ticket.created,1.0.0,handled,2026-12-19T20:08:08+00:00,2705,handed to a person: gate: money to a person
+LR-18,ticket.created,1.0.0,handled,2026-12-19T20:08:13+00:00,3762,skip for 2026-W11 (after cutoff)
+LR-19,ticket.created,1.0.0,handled,2026-12-19T20:08:25+00:00,4064,asked for the new address (none in the ticket)
+LK-14,ticket.created,1.0.0,handled,2026-12-19T20:08:29+00:00,4695,handed to a person: gate: money to a person / handed to a person: gate: money to a person
+LR-20,ticket.created,1.0.0,handled,2026-12-19T20:08:35+00:00,3195,handed to a person: missing: could not find the item's price on LRO-20
+LK-15,ticket.created,1.0.0,handled,2026-12-19T20:08:40+00:00,2297,handed to a person: gate: money to a person
+LR-21,ticket.created,1.0.0,handled,2026-12-19T20:08:46+00:00,1915,pause for 2026-W11 (after cutoff)
+LK-16,ticket.created,1.0.0,handled,2026-12-19T20:08:46+00:00,1236,merged into LK-15 (same order LKO-15)
+LR-22,ticket.created,1.0.0,handled,2026-12-19T20:09:01+00:00,5352,skip for 2026-W11 (after cutoff)
+LR-23,ticket.created,1.0.0,handled,2026-12-19T20:09:11+00:00,3678,swap for 2026-W11 (after cutoff)
+LK-17,ticket.created,1.0.0,handled,2026-12-19T20:09:16+00:00,4670,handed to a person: gate: money to a person
+LR-24,ticket.created,1.0.0,handled,2026-12-19T20:09:21+00:00,2269,skip for 2026-W11 (after cutoff)
+LR-25,ticket.created,1.0.0,handled,2026-12-19T20:09:33+00:00,2901,asked for the new address (none in the ticket)
+LR-26,ticket.created,1.0.0,handled,2026-12-19T20:09:46+00:00,4033,handed to a person: missing: could not find the item's price on LRO-26
+LK-18,ticket.created,1.0.0,handled,2026-12-19T20:09:47+00:00,2528,handed to a person: gate: money to a person
+LR-27,ticket.created,1.0.0,handled,2026-12-19T20:09:57+00:00,3112,pause for 2026-W11 (after cutoff)
+LR-29,ticket.created,1.0.0,handled,2026-12-19T20:10:21+00:00,4188,swap for 2026-W11 (after cutoff)
+LK-19,ticket.created,1.0.0,handled,2026-12-19T20:10:21+00:00,3118,handed to a person: allergy: kitchen must see it
+LR-28,ticket.created,1.0.0,handled,2026-12-19T20:10:22+00:00,7745,skip for 2026-W11 (after cutoff)
+LR-30,ticket.created,1.0.0,handled,2026-12-19T20:10:46+00:00,14781,skip for 2026-W11 (after cutoff)
+LR-31,ticket.created,1.0.0,handled,2026-12-19T20:10:46+00:00,3392,asked for the new address (none in the ticket)
+LK-20,ticket.created,1.0.0,handled,2026-12-19T20:10:55+00:00,3294,handed to a person: gate: money to a person
+LR-32,ticket.created,1.0.0,handled,2026-12-19T20:10:58+00:00,5506,handed to a person: missing: could not find the item's price on LRO-32
+LR-33,ticket.created,1.0.0,handled,2026-12-19T20:11:11+00:00,6561,pause for 2026-W11 (after cutoff)
+LR-34,ticket.created,1.0.0,handled,2026-12-19T20:11:18+00:00,2263,skip for 2026-W11 (after cutoff)
+LR-35,ticket.created,1.0.0,handled,2026-12-19T20:11:34+00:00,6560,swap for 2026-W11 (after cutoff)
+LR-36,ticket.created,1.0.0,handled,2026-12-19T20:11:53+00:00,8995,skip for 2026-W11 (after cutoff)
+LR-37,ticket.created,1.0.0,handled,2026-12-19T20:11:55+00:00,3434,asked for the new address (none in the ticket)
+LR-38,ticket.created,1.0.0,handled,2026-12-19T20:12:08+00:00,5037,handed to a person: missing: could not find the item's price on LRO-38
+LR-39,ticket.created,1.0.0,handled,2026-12-19T20:12:25+00:00,5309,pause for 2026-W11 (after cutoff)
+LR-40,ticket.created,1.0.0,handled,2026-12-19T20:12:34+00:00,7299,skip for 2026-W11 (after cutoff)
+LK-26,ticket.created,1.0.0,handled,2026-12-19T20:12:41+00:00,8840,handed to a person: gate: money to a person
+LR-41,ticket.created,1.0.0,handled,2026-12-19T20:12:47+00:00,7544,swap for 2026-W11 (after cutoff)
+LR-42,ticket.created,1.0.0,handled,2026-12-19T20:12:56+00:00,4506,skip for 2026-W11 (after cutoff)
+LR-43,ticket.created,1.0.0,handled,2026-12-19T20:13:07+00:00,5200,asked for the new address (none in the ticket)
+LK-36,ticket.created,1.0.0,handled,2026-12-19T20:13:16+00:00,9105,handed to a person: gate: money to a person
+LR-44,ticket.created,1.0.0,handled,2026-12-19T20:13:23+00:00,9493,handed to a person: missing: could not find the item's price on LRO-44
+LR-45,ticket.created,1.0.0,handled,2026-12-19T20:13:31+00:00,5496,pause for 2026-W11 (after cutoff)
+LR-46,ticket.created,1.0.0,handled,2026-12-19T20:13:42+00:00,6145,skip for 2026-W11 (after cutoff)
+LR-47,ticket.created,1.0.0,handled,2026-12-19T20:13:52+00:00,4625,swap for 2026-W11 (after cutoff)
+LR-48,ticket.created,1.0.0,handled,2026-12-19T20:14:06+00:00,6125,skip for 2026-W11 (after cutoff)
+LR-49,ticket.created,1.0.0,handled,2026-12-19T20:14:16+00:00,5368,asked for the new address (none in the ticket)
+LR-50,ticket.created,1.0.0,handled,2026-12-19T20:14:27+00:00,3759,handed to a person: missing: could not find the item's price on LRO-50
+LR-51,ticket.created,1.0.0,handled,2026-12-19T20:14:40+00:00,3705,pause for 2026-W11 (after cutoff)
+LK-27,ticket.created,1.0.0,handled,2026-12-19T20:14:50+00:00,3761,handed to a person: gate: money to a person
+LR-52,ticket.created,1.0.0,handled,2026-12-19T20:14:51+00:00,3807,skip for 2026-W11 (after cutoff)
+LR-53,ticket.created,1.0.0,handled,2026-12-19T20:15:08+00:00,6869,swap for 2026-W11 (after cutoff)
+LR-54,ticket.created,1.0.0,handled,2026-12-19T20:15:14+00:00,2892,skip for 2026-W11 (after cutoff)
+LR-55,ticket.created,1.0.0,handled,2026-12-19T20:15:26+00:00,4062,asked for the new address (none in the ticket)
+LR-56,ticket.created,1.0.0,handled,2026-12-19T20:15:40+00:00,5713,handed to a person: missing: could not find the item's price on LRO-56
+LR-57,ticket.created,1.0.0,handled,2026-12-19T20:15:50+00:00,4494,pause for 2026-W11 (after cutoff)
+LR-58,ticket.created,1.0.0,handled,2026-12-19T20:16:09+00:00,10533,skip for 2026-W11 (after cutoff)
+LR-59,ticket.created,1.0.0,handled,2026-12-19T20:16:15+00:00,4160,swap for 2026-W11 (after cutoff)
+LR-60,ticket.created,1.0.0,handled,2026-12-19T20:16:27+00:00,3922,skip for 2026-W11 (after cutoff)
+LR-61,ticket.created,1.0.0,handled,2026-12-19T20:16:36+00:00,2441,asked for the new address (none in the ticket)
+LR-62,ticket.created,1.0.0,handled,2026-12-19T20:16:49+00:00,4280,handed to a person: missing: could not find the item's price on LRO-62
+LR-63,ticket.created,1.0.0,handled,2026-12-19T20:17:01+00:00,4022,pause for 2026-W11 (after cutoff)
+LK-28,ticket.created,1.0.0,handled,2026-12-19T20:17:04+00:00,3297,handed to a person: gate: money to a person
+LR-64,ticket.created,1.0.0,handled,2026-12-19T20:17:11+00:00,2692,skip for 2026-W11 (after cutoff)
+LR-65,ticket.created,1.0.0,handled,2026-12-19T20:17:23+00:00,3781,swap for 2026-W11 (after cutoff)
+LR-66,ticket.created,1.0.0,handled,2026-12-19T20:17:37+00:00,5321,skip for 2026-W11 (after cutoff)
+LR-67,ticket.created,1.0.0,handled,2026-12-19T20:17:47+00:00,3506,asked for the new address (none in the ticket)
+LR-68,ticket.created,1.0.0,handled,2026-12-19T20:18:00+00:00,4494,handed to a person: missing: could not find the item's price on LRO-68
+LR-69,ticket.created,1.0.0,handled,2026-12-19T20:18:13+00:00,6076,pause for 2026-W11 (after cutoff)
+LR-70,ticket.created,1.0.0,handled,2026-12-19T20:18:22+00:00,3917,skip for 2026-W11 (after cutoff)
+LR-71,ticket.created,1.0.0,handled,2026-12-19T20:18:32+00:00,2231,swap for 2026-W11 (after cutoff)
+LR-72,ticket.created,1.0.0,handled,2026-12-19T20:18:44+00:00,2665,skip for 2026-W11 (after cutoff)
+LR-73,ticket.created,1.0.0,handled,2026-12-19T20:18:55+00:00,1937,asked for the new address (none in the ticket)
+LR-74,ticket.created,1.0.0,handled,2026-12-19T20:19:08+00:00,2878,handed to a person: missing: could not find the item's price on LRO-74
+LK-37,ticket.created,1.0.0,handled,2026-12-19T20:19:16+00:00,2264,handed to a person: gate: money to a person
+LR-75,ticket.created,1.0.0,handled,2026-12-19T20:19:18+00:00,2001,pause for 2026-W11 (after cutoff)
+LR-76,ticket.created,1.0.0,handled,2026-12-19T20:19:31+00:00,2390,skip for 2026-W11 (after cutoff)
+LR-77,ticket.created,1.0.0,handled,2026-12-19T20:19:43+00:00,3256,swap for 2026-W11 (after cutoff)
+LR-78,ticket.created,1.0.0,handled,2026-12-19T20:19:56+00:00,3887,skip for 2026-W11 (after cutoff)
+LR-79,ticket.created,1.0.0,handled,2026-12-19T20:20:27+00:00,11591,asked for the new address (none in the ticket)
+LR-80,ticket.created,1.0.0,handled,2026-12-19T20:20:27+00:00,6446,handed to a person: missing: could not find the item's price on LRO-80
+LR-81,ticket.created,1.0.0,handled,2026-12-19T20:20:30+00:00,3112,pause for 2026-W11 (after cutoff)
+LR-82,ticket.created,1.0.0,handled,2026-12-19T20:20:44+00:00,5653,skip for 2026-W11 (after cutoff)
+LR-83,ticket.created,1.0.0,handled,2026-12-19T20:20:52+00:00,2187,swap for 2026-W11 (after cutoff)
+LR-84,ticket.created,1.0.0,handled,2026-12-19T20:21:04+00:00,2805,skip for 2026-W11 (after cutoff)
+LR-85,ticket.created,1.0.0,handled,2026-12-19T20:21:15+00:00,1984,asked for the new address (none in the ticket)
+LR-86,ticket.created,1.0.0,handled,2026-12-19T20:21:27+00:00,2720,handed to a person: missing: could not find the item's price on LRO-86
+LR-87,ticket.created,1.0.0,handled,2026-12-19T20:21:39+00:00,2075,pause for 2026-W11 (after cutoff)
+LR-88,ticket.created,1.0.0,handled,2026-12-19T20:21:51+00:00,2562,skip for 2026-W11 (after cutoff)
+LR-89,ticket.created,1.0.0,handled,2026-12-19T20:22:04+00:00,3458,swap for 2026-W11 (after cutoff)
+LK-21,ticket.created,1.0.0,handled,2026-12-19T20:22:05+00:00,3536,handed to a person: gate: money to a person
+LR-90,ticket.created,1.0.0,handled,2026-12-19T20:22:16+00:00,4301,skip for 2026-W11 (after cutoff)
+LR-91,ticket.created,1.0.0,handled,2026-12-19T20:22:25+00:00,1902,asked for the new address (none in the ticket)
+LK-22,ticket.created,1.0.0,handled,2026-12-19T20:22:36+00:00,2032,handed to a person: gate: money to a person
+LR-92,ticket.created,1.0.0,handled,2026-12-19T20:22:37+00:00,2412,handed to a person: missing: could not find the item's price on LRO-92
+LR-93,ticket.created,1.0.0,handled,2026-12-19T20:22:48+00:00,2019,pause for 2026-W11 (after cutoff)
+LR-94,ticket.created,1.0.0,handled,2026-12-19T20:23:00+00:00,2210,skip for 2026-W11 (after cutoff)
+LK-23,ticket.created,1.0.0,handled,2026-12-19T20:23:10+00:00,2152,handed to a person: gate: money to a person
+LR-95,ticket.created,1.0.0,handled,2026-12-19T20:23:12+00:00,2049,swap for 2026-W11 (after cutoff)
+LR-96,ticket.created,1.0.0,handled,2026-12-19T20:23:24+00:00,2199,skip for 2026-W11 (after cutoff)
+LR-97,ticket.created,1.0.0,handled,2026-12-19T20:23:36+00:00,2787,asked for the new address (none in the ticket)
+LK-24,ticket.created,1.0.0,handled,2026-12-19T20:23:43+00:00,2061,handed to a person: gate: money to a person
+LR-98,ticket.created,1.0.0,handled,2026-12-19T20:23:48+00:00,2974,handed to a person: missing: could not find the item's price on LRO-98
+LR-99,ticket.created,1.0.0,handled,2026-12-19T20:24:01+00:00,4357,pause for 2026-W11 (after cutoff)
+LR-100,ticket.created,1.0.0,handled,2026-12-19T20:24:13+00:00,4086,skip for 2026-W11 (after cutoff)
+LK-25,ticket.created,1.0.0,handled,2026-12-19T20:24:18+00:00,2722,no money moved: no money rule applies
+LR-101,ticket.created,1.0.0,handled,2026-12-19T20:24:24+00:00,4150,swap for 2026-W11 (after cutoff)
+LR-102,ticket.created,1.0.0,handled,2026-12-19T20:24:39+00:00,7527,skip for 2026-W11 (after cutoff)
+LR-103,ticket.created,1.0.0,handled,2026-12-19T20:24:46+00:00,2513,asked for the new address (none in the ticket)
+LR-104,ticket.created,1.0.0,handled,2026-12-19T20:25:00+00:00,4183,handed to a person: missing: could not find the item's price on LRO-104
+LR-105,ticket.created,1.0.0,handled,2026-12-19T20:25:11+00:00,4370,pause for 2026-W11 (after cutoff)
+LR-106,ticket.created,1.0.0,handled,2026-12-19T20:25:22+00:00,3354,skip for 2026-W11 (after cutoff)
+LR-107,ticket.created,1.0.0,handled,2026-12-19T20:25:35+00:00,4487,swap for 2026-W11 (after cutoff)
+LR-108,ticket.created,1.0.0,handled,2026-12-19T20:25:44+00:00,2363,skip for 2026-W11 (after cutoff)
+LR-109,ticket.created,1.0.0,handled,2026-12-19T20:25:55+00:00,2012,asked for the new address (none in the ticket)
+LR-110,ticket.created,1.0.0,handled,2026-12-19T20:26:08+00:00,3260,handed to a person: missing: could not find the item's price on LRO-110
+LR-111,ticket.created,1.0.0,handled,2026-12-19T20:26:19+00:00,2412,pause for 2026-W11 (after cutoff)
+LR-112,ticket.created,1.0.0,handled,2026-12-19T20:26:32+00:00,3864,skip for 2026-W11 (after cutoff)
+LR-113,ticket.created,1.0.0,handled,2026-12-19T20:26:42+00:00,2297,swap for 2026-W11 (after cutoff)
+LR-114,ticket.created,1.0.0,handled,2026-12-19T20:26:54+00:00,2945,skip for 2026-W11 (after cutoff)
+LK-29,ticket.created,1.0.0,handled,2026-12-19T20:27:04+00:00,2767,handed to a person: gate: money to a person
+LR-115,ticket.created,1.0.0,handled,2026-12-19T20:27:06+00:00,2221,asked for the new address (none in the ticket)
+LR-116,ticket.created,1.0.0,handled,2026-12-19T20:27:18+00:00,2674,handed to a person: missing: could not find the item's price on LRO-116
+LR-117,ticket.created,1.0.0,handled,2026-12-19T20:27:30+00:00,3483,pause for 2026-W11 (after cutoff)
+LR-118,ticket.created,1.0.0,handled,2026-12-19T20:27:41+00:00,2340,skip for 2026-W11 (after cutoff)
+LR-119,ticket.created,1.0.0,handled,2026-12-19T20:27:55+00:00,5265,swap for 2026-W11 (after cutoff)
+LR-120,ticket.created,1.0.0,handled,2026-12-19T20:28:05+00:00,3203,skip for 2026-W11 (after cutoff)
+LR-121,ticket.created,1.0.0,handled,2026-12-19T20:28:17+00:00,3527,asked for the new address (none in the ticket)
+LR-122,ticket.created,1.0.0,handled,2026-12-19T20:28:29+00:00,4036,handed to a person: missing: could not find the item's price on LRO-122
+LR-123,ticket.created,1.0.0,handled,2026-12-19T20:28:49+00:00,11702,pause for 2026-W11 (after cutoff)
+LR-124,ticket.created,1.0.0,handled,2026-12-19T20:28:53+00:00,4383,skip for 2026-W11 (after cutoff)
+LR-125,ticket.created,1.0.0,handled,2026-12-19T20:29:04+00:00,4056,swap for 2026-W11 (after cutoff)
+LR-126,ticket.created,1.0.0,handled,2026-12-19T20:29:15+00:00,2827,skip for 2026-W11 (after cutoff)
+LK-30,ticket.created,1.0.0,handled,2026-12-19T20:29:16+00:00,1913,handed to a person: gate: money to a person
+LR-127,ticket.created,1.0.0,handled,2026-12-19T20:29:27+00:00,2123,asked for the new address (none in the ticket)
+LR-128,ticket.created,1.0.0,handled,2026-12-19T20:29:51+00:00,14880,handed to a person: missing: could not find the item's price on LRO-128
+LR-129,ticket.created,1.0.0,handled,2026-12-19T20:29:54+00:00,4716,pause for 2026-W11 (after cutoff)
+LR-130,ticket.created,1.0.0,handled,2026-12-19T20:30:11+00:00,11607,skip for 2026-W11 (after cutoff)
+LR-131,ticket.created,1.0.0,handled,2026-12-19T20:30:14+00:00,2470,swap for 2026-W11 (after cutoff)
+LR-132,ticket.created,1.0.0,handled,2026-12-19T20:30:29+00:00,4719,skip for 2026-W11 (after cutoff)
+LK-38,ticket.created,1.0.0,handled,2026-12-19T20:30:30+00:00,6350,handed to a person: gate: money to a person
+LR-133,ticket.created,1.0.0,handled,2026-12-19T20:30:38+00:00,2742,asked for the new address (none in the ticket)
+LR-134,ticket.created,1.0.0,handled,2026-12-19T20:30:50+00:00,3551,handed to a person: missing: could not find the item's price on LRO-134
+LR-135,ticket.created,1.0.0,handled,2026-12-19T20:31:07+00:00,6025,pause for 2026-W11 (after cutoff)
+LR-136,ticket.created,1.0.0,handled,2026-12-19T20:31:14+00:00,3162,skip for 2026-W11 (after cutoff)
+LR-137,ticket.created,1.0.0,handled,2026-12-19T20:31:27+00:00,5467,swap for 2026-W11 (after cutoff)
+LK-31,ticket.created,1.0.0,handled,2026-12-19T20:31:34+00:00,3168,handed to a person: gate: money to a person
+LR-138,ticket.created,1.0.0,handled,2026-12-19T20:31:37+00:00,3960,skip for 2026-W11 (after cutoff)
+LR-139,ticket.created,1.0.0,handled,2026-12-19T20:31:48+00:00,3064,asked for the new address (none in the ticket)
+LR-140,ticket.created,1.0.0,handled,2026-12-19T20:32:01+00:00,4402,handed to a person: missing: could not find the item's price on LRO-140
+LR-141,ticket.created,1.0.0,handled,2026-12-19T20:32:18+00:00,9324,pause for 2026-W11 (after cutoff)
+LR-142,ticket.created,1.0.0,handled,2026-12-19T20:32:28+00:00,7209,skip for 2026-W11 (after cutoff)
+LR-143,ticket.created,1.0.0,handled,2026-12-19T20:32:34+00:00,2862,swap for 2026-W11 (after cutoff)
+LR-144,ticket.created,1.0.0,handled,2026-12-19T20:32:47+00:00,3660,skip for 2026-W11 (after cutoff)
+LR-145,ticket.created,1.0.0,handled,2026-12-19T20:32:58+00:00,2983,asked for the new address (none in the ticket)
+LR-146,ticket.created,1.0.0,handled,2026-12-19T20:33:11+00:00,3843,handed to a person: missing: could not find the item's price on LRO-146
+LR-147,ticket.created,1.0.0,handled,2026-12-19T20:33:24+00:00,5692,pause for 2026-W11 (after cutoff)
+LR-148,ticket.created,1.0.0,handled,2026-12-19T20:33:33+00:00,2935,skip for 2026-W11 (after cutoff)
+LR-149,ticket.created,1.0.0,handled,2026-12-19T20:33:45+00:00,3150,swap for 2026-W11 (after cutoff)
+LK-32,ticket.created,1.0.0,handled,2026-12-19T20:33:45+00:00,2927,handed to a person: gate: money to a person
+LR-150,ticket.created,1.0.0,handled,2026-12-19T20:33:56+00:00,2771,skip for 2026-W11 (after cutoff)
+LR-151,ticket.created,1.0.0,handled,2026-12-19T20:34:08+00:00,2787,asked for the new address (none in the ticket)
+LR-152,ticket.created,1.0.0,handled,2026-12-19T20:34:20+00:00,3479,handed to a person: missing: could not find the item's price on LRO-152
+LR-153,ticket.created,1.0.0,handled,2026-12-19T20:34:35+00:00,5374,pause for 2026-W11 (after cutoff)
+LR-154,ticket.created,1.0.0,handled,2026-12-19T20:34:47+00:00,5845,skip for 2026-W11 (after cutoff)
+LR-155,ticket.created,1.0.0,handled,2026-12-19T20:34:56+00:00,3767,swap for 2026-W11 (after cutoff)
+LR-156,ticket.created,1.0.0,handled,2026-12-19T20:35:10+00:00,4819,skip for 2026-W11 (after cutoff)
+LR-157,ticket.created,1.0.0,handled,2026-12-19T20:35:18+00:00,3095,asked for the new address (none in the ticket)
+LR-158,ticket.created,1.0.0,handled,2026-12-19T20:35:32+00:00,5590,handed to a person: missing: could not find the item's price on LRO-158
+LR-159,ticket.created,1.0.0,handled,2026-12-19T20:35:42+00:00,3999,pause for 2026-W11 (after cutoff)
+LR-160,ticket.created,1.0.0,handled,2026-12-19T20:35:53+00:00,2900,skip for 2026-W11 (after cutoff)
+LW-1,ticket.created,1.0.0,handled,2026-12-19T20:36:01+00:00,4860,asked for the new address (none in the ticket)
+LK-33,ticket.created,1.0.0,handled,2026-12-19T20:36:03+00:00,6404,handed to a person: gate: money to a person
+LR-161,ticket.created,1.0.0,handled,2026-12-19T20:36:09+00:00,6279,swap for 2026-W11 (after cutoff)
+LW-2,ticket.created,1.0.0,handled,2026-12-19T20:36:09+00:00,7928,handed to a person: missing: could not find the item's price on LWO-2
+LW-3,ticket.created,1.0.0,handled,2026-12-19T20:36:09+00:00,5979,pause for 2026-W11 (after cutoff)
+LW-4,ticket.created,1.0.0,handled,2026-12-19T20:36:10+00:00,4274,skip for 2026-W11 (after cutoff)
+LW-5,ticket.created,1.0.0,handled,2026-12-19T20:36:12+00:00,3994,swap for 2026-W11 (after cutoff)
+LW-6,ticket.created,1.0.0,handled,2026-12-19T20:36:15+00:00,3846,skip for 2026-W11 (after cutoff)
+LR-162,ticket.created,1.0.0,handled,2026-12-19T20:36:17+00:00,3404,skip for 2026-W11 (after cutoff)
+LW-7,ticket.created,1.0.0,handled,2026-12-19T20:36:18+00:00,3017,asked for the new address (none in the ticket)
+LW-8,ticket.created,1.0.0,handled,2026-12-19T20:36:25+00:00,6803,handed to a person: missing: could not find the item's price on LWO-8
+LW-9,ticket.created,1.0.0,handled,2026-12-19T20:36:25+00:00,3249,pause for 2026-W11 (after cutoff)
+LW-10,ticket.created,1.0.0,handled,2026-12-19T20:36:27+00:00,4255,skip for 2026-W11 (after cutoff)
+LR-163,ticket.created,1.0.0,handled,2026-12-19T20:36:29+00:00,3259,asked for the new address (none in the ticket)
+LW-11,ticket.created,1.0.0,handled,2026-12-19T20:36:30+00:00,3649,swap for 2026-W11 (after cutoff)
+LW-12,ticket.created,1.0.0,handled,2026-12-19T20:36:32+00:00,3424,skip for 2026-W11 (after cutoff)
+LW-13,ticket.created,1.0.0,handled,2026-12-19T20:36:35+00:00,3335,asked for the new address (none in the ticket)
+LW-14,ticket.created,1.0.0,handled,2026-12-19T20:36:38+00:00,3820,handed to a person: missing: could not find the item's price on LWO-14
+LW-15,ticket.created,1.0.0,handled,2026-12-19T20:36:42+00:00,4253,pause for 2026-W11 (after cutoff)
+LR-164,ticket.created,1.0.0,handled,2026-12-19T20:36:43+00:00,6327,handed to a person: missing: could not find the item's price on LRO-164
+LW-16,ticket.created,1.0.0,handled,2026-12-19T20:36:43+00:00,3271,skip for 2026-W11 (after cutoff)
+LW-17,ticket.created,1.0.0,handled,2026-12-19T20:36:49+00:00,6108,swap for 2026-W11 (after cutoff)
+LW-18,ticket.created,1.0.0,handled,2026-12-19T20:36:52+00:00,4677,skip for 2026-W11 (after cutoff)
+LR-165,ticket.created,1.0.0,handled,2026-12-19T20:36:53+00:00,3392,pause for 2026-W11 (after cutoff)
+LW-19,ticket.created,1.0.0,handled,2026-12-19T20:36:55+00:00,4401,asked for the new address (none in the ticket)
+LW-20,ticket.created,1.0.0,handled,2026-12-19T20:36:59+00:00,7174,handed to a person: missing: could not find the item's price on LWO-20
+LW-21,ticket.created,1.0.0,handled,2026-12-19T20:37:02+00:00,6444,pause for 2026-W11 (after cutoff)
+LW-22,ticket.created,1.0.0,handled,2026-12-19T20:37:07+00:00,8052,skip for 2026-W11 (after cutoff)
+LR-166,ticket.created,1.0.0,handled,2026-12-19T20:37:08+00:00,4763,skip for 2026-W11 (after cutoff)
+LW-23,ticket.created,1.0.0,handled,2026-12-19T20:37:11+00:00,6624,swap for 2026-W11 (after cutoff)
+LK-39,ticket.created,1.0.0,handled,2026-12-19T20:37:16+00:00,9950,handed to a person: gate: money to a person
+LW-25,ticket.created,1.0.0,handled,2026-12-19T20:37:18+00:00,7391,asked for the new address (none in the ticket)
+LW-24,ticket.created,1.0.0,handled,2026-12-19T20:37:19+00:00,11291,skip for 2026-W11 (after cutoff)
+LW-26,ticket.created,1.0.0,handled,2026-12-19T20:37:23+00:00,8414,handed to a person: missing: could not find the item's price on LWO-26
+LR-167,ticket.created,1.0.0,handled,2026-12-19T20:37:24+00:00,7045,swap for 2026-W11 (after cutoff)
+LW-27,ticket.created,1.0.0,handled,2026-12-19T20:37:24+00:00,5402,pause for 2026-W11 (after cutoff)
+LW-28,ticket.created,1.0.0,handled,2026-12-19T20:37:25+00:00,4672,skip for 2026-W11 (after cutoff)
+LW-29,ticket.created,1.0.0,handled,2026-12-19T20:37:29+00:00,6929,swap for 2026-W11 (after cutoff)
+LR-168,ticket.created,1.0.0,handled,2026-12-19T20:37:30+00:00,5349,skip for 2026-W11 (after cutoff)
+LR-169,ticket.created,1.0.0,handled,2026-12-19T20:37:42+00:00,3722,asked for the new address (none in the ticket)
+LR-170,ticket.created,1.0.0,handled,2026-12-19T20:37:59+00:00,10856,handed to a person: missing: could not find the item's price on LRO-170
+LR-171,ticket.created,1.0.0,handled,2026-12-19T20:38:08+00:00,8035,pause for 2026-W11 (after cutoff)
+LK-34,ticket.created,1.0.0,handled,2026-12-19T20:38:15+00:00,4811,handed to a person: gate: money to a person
+LR-172,ticket.created,1.0.0,handled,2026-12-19T20:38:19+00:00,6555,skip for 2026-W11 (after cutoff)
+LR-173,ticket.created,1.0.0,handled,2026-12-19T20:38:30+00:00,6766,swap for 2026-W11 (after cutoff)
+LR-174,ticket.created,1.0.0,handled,2026-12-19T20:38:39+00:00,4309,skip for 2026-W11 (after cutoff)
+LR-175,ticket.created,1.0.0,handled,2026-12-19T20:38:49+00:00,2397,asked for the new address (none in the ticket)
+LR-176,ticket.created,1.0.0,handled,2026-12-19T20:39:13+00:00,13350,handed to a person: missing: could not find the item's price on LRO-176
+LR-177,ticket.created,1.0.0,handled,2026-12-19T20:39:13+00:00,3293,pause for 2026-W11 (after cutoff)
+LK-35,ticket.created,1.0.0,handled,2026-12-19T20:39:20+00:00,3393,handed to a person: gate: money to a person
+LR-178,ticket.created,1.0.0,handled,2026-12-19T20:39:24+00:00,3156,skip for 2026-W11 (after cutoff)
+LR-179,ticket.created,1.0.0,handled,2026-12-19T20:39:36+00:00,3470,swap for 2026-W11 (after cutoff)
+LR-180,ticket.created,1.0.0,handled,2026-12-19T20:39:48+00:00,3293,skip for 2026-W11 (after cutoff)
+LR-181,ticket.created,1.0.0,handled,2026-12-19T20:39:59+00:00,2536,asked for the new address (none in the ticket)
+LR-182,ticket.created,1.0.0,handled,2026-12-19T20:40:15+00:00,6296,handed to a person: missing: could not find the item's price on LRO-182
+LR-183,ticket.created,1.0.0,handled,2026-12-19T20:40:24+00:00,3929,pause for 2026-W11 (after cutoff)
+LK-40,ticket.created,1.0.0,handled,2026-12-19T20:40:27+00:00,2575,handed to a person: gate: money to a person
+LR-184,ticket.created,1.0.0,handled,2026-12-19T20:40:35+00:00,3451,skip for 2026-W11 (after cutoff)
+LR-185,ticket.created,1.0.0,handled,2026-12-19T20:40:59+00:00,13858,swap for 2026-W11 (after cutoff)
+LR-186,ticket.created,1.0.0,handled,2026-12-19T20:41:03+00:00,7827,skip for 2026-W11 (after cutoff)
+LR-187,ticket.created,1.0.0,handled,2026-12-19T20:41:14+00:00,6409,asked for the new address (none in the ticket)
+LR-188,ticket.created,1.0.0,handled,2026-12-19T20:41:30+00:00,7570,handed to a person: missing: could not find the item's price on LRO-188
+LR-189,ticket.created,1.0.0,handled,2026-12-19T20:41:37+00:00,3102,pause for 2026-W11
+LR-190,ticket.created,1.0.0,handled,2026-12-19T20:41:53+00:00,6353,skip for 2026-W11
+LR-191,ticket.created,1.0.0,handled,2026-12-19T20:42:02+00:00,4382,swap for 2026-W11
+LR-192,ticket.created,1.0.0,handled,2026-12-19T20:42:16+00:00,6915,skip for 2026-W11
+LR-193,ticket.created,1.0.0,handled,2026-12-19T20:42:25+00:00,4522,asked for the new address (none in the ticket)
+LR-194,ticket.created,1.0.0,handled,2026-12-19T20:42:35+00:00,3336,handed to a person: missing: could not find the item's price on LRO-194
+LR-195,ticket.created,1.0.0,handled,2026-12-19T20:42:47+00:00,3073,pause for 2026-W11
+LR-196,ticket.created,1.0.0,handled,2026-12-19T20:42:58+00:00,2713,skip for 2026-W11
+LR-197,ticket.created,1.0.0,handled,2026-12-19T20:43:10+00:00,3057,swap for 2026-W11
+LR-198,ticket.created,1.0.0,handled,2026-12-19T20:43:23+00:00,3754,skip for 2026-W11
+LR-199,ticket.created,1.0.0,handled,2026-12-19T20:43:33+00:00,2585,asked for the new address (none in the ticket)
+LR-200,ticket.created,1.0.0,handled,2026-12-19T20:43:47+00:00,4705,handed to a person: missing: could not find the item's price on LRO-200
+again-LK-2,ticket.created,1.0.0,handled,2026-12-19T20:45:06+00:00,8059,handed to a person: gate: money to a person
+again-LK-1,ticket.created,1.0.0,handled,2026-12-19T20:45:06+00:00,9216,handed to a person: gate: money to a person
+again-LK-10,ticket.created,1.0.0,handled,2026-12-19T20:45:10+00:00,9065,handed to a person: gate: money to a person
+again-LK-4,ticket.created,1.0.0,handled,2026-12-19T20:45:10+00:00,10627,handed to a person: gate: money to a person
+again-LK-11,ticket.created,1.0.0,handled,2026-12-19T20:45:13+00:00,2994,handed to a person: gate: money to a person
+again-LK-18,ticket.created,1.0.0,handled,2026-12-19T20:45:15+00:00,2632,handed to a person: gate: money to a person
+again-LK-13,ticket.created,1.0.0,handled,2026-12-19T20:45:15+00:00,4206,handed to a person: gate: money to a person
+again-LK-21,ticket.created,1.0.0,handled,2026-12-19T20:45:16+00:00,3183,handed to a person: gate: money to a person
+again-LK-22,ticket.created,1.0.0,handled,2026-12-19T20:45:19+00:00,4387,handed to a person: gate: money to a person
+again-LR-30,ticket.created,1.0.0,handled,2026-12-19T20:45:20+00:00,3406,skip for 2026-W11
+again-LR-77,ticket.created,1.0.0,handled,2026-12-19T20:45:21+00:00,3746,swap for 2026-W11
+again-LW-5,ticket.created,1.0.0,handled,2026-12-19T20:45:21+00:00,3035,swap for 2026-W11

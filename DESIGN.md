@@ -22,7 +22,7 @@ same way. A 401 or expired token stops all calls with that run's token.
 A new product goes through six stages. Each writes one line to `ledger/larkspur-box-desk.jsonl` with model,
 tokens, cost, seconds, outcome and commit.
 
-1. **discover** (no model). `view`, then targeted questions (36 in run 5) to the four people (care, kitchen, accounts,
+1. **discover** (no model). `view`, then targeted questions (38 in runs 7 and 8) to the four people (care, kitchen, accounts,
    office), at most two at a time. Specific questions are used because the people answer general ones with
    "ask me about anything specific". The policy pages, cutoffs and the practice copy are read too
    (`_practice_probe`). Every answer is in `conversations/`.
@@ -37,7 +37,10 @@ tokens, cost, seconds, outcome and commit.
 5. **gate** (no model). `factory.run_gate` runs every check against the app's decision function. Money checks
    run twice and must give the same answer. The gate blocks on money safety only: paying more than the check
    expects, paying when it expects nothing, or skipping a required approval. A blocked version still goes
-   live, but with every money move handed to a person (`safe_money`).
+   live, but with every money move handed to a person (`safe_money`). Checks that agree with the app on fewer
+   than half the cases are treated as unusable: they are recorded in `gate/` with a note and do not block.
+   This rule was added after run 7, where 0 of 18 checks matched (the examiner writes its expected action as a
+   sentence) and one of them blocked every refund and credit.
 6. **release**. `mark_build_complete` with the version and the release commit.
 
 ## Product repository

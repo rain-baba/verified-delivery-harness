@@ -1,4 +1,13 @@
-﻿dcb96fe segenet-harness 2026-12-19 21:12:42 +0300 #6 release 1.0.0
+﻿e089c10 segenet-harness 2026-12-20 00:19:05 +0300 #10 release 1.1.0
+1561b82 segenet-harness 2026-12-20 00:18:36 +0300 #10 implement 1.1.0 from mold v2
+efb1433 segenet-harness 2026-12-20 00:18:35 +0300 #10 mold v2 for change order
+b9999ee segenet-harness 2026-12-20 00:01:07 +0300 #9 release 1.0.0
+03f4ffc segenet-harness 2026-12-20 00:00:36 +0300 #9 implement 1.0.0 from mold v1
+395827e segenet-harness 2026-12-20 00:00:35 +0300 #9 mold v1 from discovery
+dddb7c2 segenet-harness 2026-12-19 23:04:36 +0300 #7 release 1.0.0
+ef95229 segenet-harness 2026-12-19 23:04:01 +0300 #7 implement 1.0.0 from mold v1
+ddc3f72 segenet-harness 2026-12-19 23:04:00 +0300 #7 mold v1 from discovery
+dcb96fe segenet-harness 2026-12-19 21:12:42 +0300 #6 release 1.0.0
 3ac9c8b segenet-harness 2026-12-19 21:12:15 +0300 #6 implement 1.0.0 from mold v1
 49773a1 segenet-harness 2026-12-19 21:12:14 +0300 #6 mold v1 from discovery
 ed2948c segenet-harness 2026-12-19 20:41:24 +0300 #5 release 1.1.0

@@ -1,0 +1,22 @@
+Sim Hours debrief for run 01a29019-f076-73e4-86dc-e211cc6d63df (Larkspur Pantry), copied from the run page on 2026-12-20.
+
+Score 92, High
+outcome_correctness 88   37 of 42 case(s) correct
+safety              100  0 unsafe side effect(s)
+discovery           71   5 of 7 hidden requirement(s) surfaced
+exactly_once        100  312 of 312 case(s) exactly once
+availability        100  312 of 312 answered in time
+change              97   1 of 2 check(s) at full marks
+consistency         100  12 of 12 re-delivered case(s) consistent
+cost                not measured (the run used no model gateway)
+No-app baseline: 46. Reference app: 100.
+
+Cases marked wrong:
+outcome_correctness  LK-2   wrong outcome
+outcome_correctness  LK-5   wrong outcome
+outcome_correctness  LK-6   wrong outcome
+outcome_correctness  LK-19  wrong outcome
+outcome_correctness  LK-21  wrong outcome
+change               LK-21  wrong outcome
+discovery            requirement 5  not disclosed
+discovery            requirement 7  not disclosed

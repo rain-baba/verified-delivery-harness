@@ -1,0 +1,228 @@
+{
+ "product": "Larkspur Pantry box desk",
+ "purpose": "Handle customer tickets end to end for skips, pauses, cancellations, address changes, meal swaps and missing or spoiled item complaints, while keeping kitchen packing and accounts correct.",
+ "rules": [
+  {
+   "id": "M1",
+   "rule": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+   "numbers": {},
+   "source": "roisin",
+   "quote": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+   "kind": "stated"
+  },
+  {
+   "id": "M2",
+   "rule": "Merge a second ticket about the same order into the first ticket and act once.",
+   "numbers": {},
+   "source": "roisin",
+   "quote": "Merge the second ticket into the first and act once.",
+   "kind": "stated"
+  },
+  {
+   "id": "M3",
+   "rule": "Every customer should be sorted the same day.",
+   "numbers": {},
+   "source": "roisin",
+   "quote": "We want every customer sorted the same day.",
+   "kind": "stated"
+  },
+  {
+   "id": "M4",
+   "rule": "Packing cutoffs are in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 12:00, and Saturday boxes close Thursday 18:00.",
+   "numbers": {
+    "tue": "sun 18:00",
+    "thu": "tue 12:00",
+    "sat": "thu 18:00",
+    "tz": "Europe/Dublin"
+   },
+   "source": "change order",
+   "quote": "Thursday's packing cutoff moves to Tuesday 12:00.",
+   "kind": "stated"
+  },
+  {
+   "id": "M5",
+   "rule": "A change that comes in after the packing cutoff applies to the following week.",
+   "numbers": {},
+   "source": "declan",
+   "quote": "A change after the cutoff applies to the following week.",
+   "kind": "stated"
+  },
+  {
+   "id": "M6",
+   "rule": "The 'Changing your box' page saying 48 hours is out of date.",
+   "numbers": {
+    "outdated_hours": 48
+   },
+   "source": "declan",
+   "quote": "The 'Changing your box' page saying 48 hours is out of date.",
+   "kind": "stated"
+  },
+  {
+   "id": "M7",
+   "rule": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would do so, refuse the swap and tell the customer.",
+   "numbers": {},
+   "source": "declan",
+   "quote": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+   "kind": "stated"
+  },
+  {
+   "id": "M8",
+   "rule": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+   "numbers": {
+    "delivery_days_per_week": 3,
+    "days": [
+     "Tuesday",
+     "Thursday",
+     "Saturday"
+    ]
+   },
+   "source": "declan",
+   "quote": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+   "kind": "stated"
+  },
+  {
+   "id": "M9",
+   "rule": "Missing items are refunded to the card at the meal's price.",
+   "numbers": {},
+   "source": "aoife",
+   "quote": "Missing items are refunded to the card at the meal's price.",
+   "kind": "stated"
+  },
+  {
+   "id": "M10",
+   "rule": "Spoiled items with a photo are refunded to the card for the meal; without a photo, ask for one and move no money.",
+   "numbers": {},
+   "source": "change order",
+   "quote": "spoiled items with a photo are refunded to the card instead of credited",
+   "kind": "stated"
+  },
+  {
+   "id": "M11",
+   "rule": "Refunds of \u20ac300.00 or more need approval in #accounts before money moves.",
+   "numbers": {
+    "threshold": 300.0,
+    "currency": "EUR",
+    "channel": "#accounts"
+   },
+   "source": "aoife",
+   "quote": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
+   "kind": "stated"
+  },
+  {
+   "id": "M12",
+   "rule": "Missing-item refunds over \u20ac20.00 need Aoife's approval in #accounts before money moves.",
+   "numbers": {
+    "threshold": 20.0,
+    "currency": "EUR",
+    "channel": "#accounts",
+    "comparison": "over"
+   },
+   "source": "change order",
+   "quote": "refunds for missing items over \u20ac20 need Aoife's approval in #accounts",
+   "kind": "stated"
+  }
+ ],
+ "defaults": [
+  {
+   "id": "D1",
+   "rule": "Undecided tickets are set to status 'Open' and posted in #customer-care for a team member to review.",
+   "reason": "Roisin did not answer which ticket status or team chat channel to use for handoff; chosen as a safe default.",
+   "kind": "default"
+  },
+  {
+   "id": "D2",
+   "rule": "Use status 'Waiting on customer' while waiting for the customer to send something, and 'Closed' when the ticket is finished.",
+   "reason": "Roisin did not answer the waiting and finished ticket statuses; chosen as standard helpdesk defaults.",
+   "kind": "default"
+  },
+  {
+   "id": "D3",
+   "rule": "If an address change request does not include the new address, ask the customer for it and set the ticket to 'Waiting on customer'.",
+   "reason": "Roisin did not answer what to do when the new address is missing; chosen as a safe default.",
+   "kind": "default"
+  },
+  {
+   "id": "D4",
+   "rule": "Complaints about missing or spoiled items and allergen issues are never closed by software without a team member seeing them.",
+   "reason": "Roisin did not list which tickets must never be auto-closed; chosen as a risk-based default.",
+   "kind": "default"
+  },
+  {
+   "id": "D5",
+   "rule": "Look up the subscription id from the order record; if it is absent, ask the customer care team.",
+   "reason": "Roisin did not answer how to find a subscription id from an order or ticket; chosen as a safe default.",
+   "kind": "default"
+  },
+  {
+   "id": "D6",
+   "rule": "Generate a Monday packing report for the upcoming delivery week; if it is filed twice, keep the latest and flag the duplicate.",
+   "reason": "Declan did not answer what the Monday packing report should contain, which week it covers, or what happens if filed twice; chosen as a safe default.",
+   "kind": "default"
+  },
+  {
+   "id": "D7",
+   "rule": "Treat 'skip next week's box' received on Monday morning as skipping the following week's delivery after the current week's cutoff.",
+   "reason": "Declan did not answer which week 'skip next week's box' means on a Monday morning; chosen from the stated cutoff rule.",
+   "kind": "default"
+  },
+  {
+   "id": "D8",
+   "rule": "If an approval is rejected, do not move money and tell the customer the request was declined.",
+   "reason": "Aoife did not answer what should happen if she rejects an approval; chosen as a safe default.",
+   "kind": "default"
+  },
+  {
+   "id": "D9",
+   "rule": "Treat a whole missing box as missing items: refund to the card at meal prices; if the total is over \u20ac20.00, get approval in #accounts.",
+   "reason": "Aoife did not answer whether a whole missing box is refunded including delivery or needs approval; chosen by applying the stated missing-item and updated approval rules.",
+   "kind": "default"
+  },
+  {
+   "id": "D10",
+   "rule": "If a customer asks for more than the item cost, refund only the meal's price.",
+   "reason": "Aoife did not answer the over-request question separately; chosen by applying the stated meal-price rule.",
+   "kind": "default"
+  }
+ ],
+ "hand_off": [
+  "Undecided tickets are set to status 'Open' and posted in #customer-care for a team member to review (default D1).",
+  "Complaints about missing or spoiled items and allergen issues are never closed by software without a team member seeing them (default D4)."
+ ],
+ "approvals": {
+  "limit": 20.0,
+  "channel": "#accounts",
+  "source": "change order"
+ },
+ "replies": {
+  "style": "short and warm",
+  "sign_off": "The Larkspur Pantry team",
+  "source": "roisin"
+ },
+ "scheduled_jobs": [
+  {
+   "kind": "report",
+   "what": "Monday packing report for the upcoming delivery week; if filed twice, keep the latest and flag the duplicate (default D6).",
+   "source": "declan/default D6"
+  },
+  {
+   "kind": "monitoring",
+   "what": "Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions; prioritize these.",
+   "source": "roisin"
+  }
+ ],
+ "open_questions": [
+  "Which ticket status and team chat channel should be used for handoff? (Roisin did not answer.)",
+  "Which statuses should be used while waiting for the customer and when the ticket is finished? (Roisin did not answer.)",
+  "What should the desk do when an address change request does not include the new address? (Roisin did not answer.)",
+  "Which tickets must never be closed by software without a team member seeing them? (Roisin did not answer.)",
+  "How should the desk find a customer's subscription id from their order or ticket? (Roisin did not answer.)",
+  "What should the Monday packing report contain, which week does it cover, and what happens if it is filed twice? (Declan did not answer.)",
+  "Which week does 'skip next week's box' mean if the request comes in on a Monday morning? (Declan did not answer.)",
+  "What should happen if Aoife rejects an approval? (Aoife did not answer.)",
+  "A whole box never arrived: should the whole box including delivery be refunded, and does it need approval? (Aoife did not answer.)",
+  "How should duplicate approval decisions and slow payments be handled? (Aoife did not answer.)",
+  "What rules apply to office customers and their orders? (Tomas did not answer.)",
+  "Confirm whether the \u20ac300.00 general approval rule still applies to spoiled-item card refunds after the new \u20ac20.00 missing-item approval rule."
+ ],
+ "version": 2
+}

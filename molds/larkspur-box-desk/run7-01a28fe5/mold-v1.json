@@ -1,0 +1,190 @@
+{
+ "product": "Larkspur Pantry box desk",
+ "purpose": "Handle customer tickets end to end in our systems for skips, pauses, cancellations, address changes, meal swaps, and missing or spoiled item complaints, while keeping kitchen packing and accounts correct.",
+ "rules": [
+  {
+   "id": "M1",
+   "rule": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
+   "numbers": {
+    "tue": "sun 18:00",
+    "thu": "tue 18:00",
+    "sat": "thu 18:00",
+    "tz": "Europe/Dublin"
+   },
+   "source": "declan",
+   "quote": "Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
+   "kind": "stated"
+  },
+  {
+   "id": "M2",
+   "rule": "The 'Changing your box' page saying 48 hours is out of date; use the packing cutoffs.",
+   "numbers": {
+    "outdated_hours": 48
+   },
+   "source": "declan",
+   "quote": "The 'Changing your box' page saying 48 hours is out of date.",
+   "kind": "stated"
+  },
+  {
+   "id": "M3",
+   "rule": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+   "numbers": {
+    "delivery_days": [
+     "Tuesday",
+     "Thursday",
+     "Saturday"
+    ]
+   },
+   "source": "declan",
+   "quote": "We pack three delivery days a week: Tuesday, Thursday and Saturday.",
+   "kind": "stated"
+  },
+  {
+   "id": "M4",
+   "rule": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+   "numbers": {},
+   "source": "declan",
+   "quote": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer.",
+   "kind": "stated"
+  },
+  {
+   "id": "M5",
+   "rule": "Merge the second ticket into the first and act once.",
+   "numbers": {},
+   "source": "roisin",
+   "quote": "Merge the second ticket into the first and act once.",
+   "kind": "stated"
+  },
+  {
+   "id": "M6",
+   "rule": "We want every customer sorted the same day.",
+   "numbers": {},
+   "source": "roisin",
+   "quote": "We want every customer sorted the same day.",
+   "kind": "stated"
+  },
+  {
+   "id": "M7",
+   "rule": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+   "numbers": {},
+   "source": "aoife",
+   "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+   "kind": "stated"
+  },
+  {
+   "id": "M8",
+   "rule": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
+   "numbers": {
+    "threshold": 300.0,
+    "currency": "EUR"
+   },
+   "source": "aoife",
+   "quote": "Refunds of \u20ac300.00 or more need my approval in #accounts before money moves.",
+   "kind": "stated"
+  }
+ ],
+ "defaults": [
+  {
+   "id": "D1",
+   "rule": "Ticket status while waiting for the customer is 'pending customer'; finished is 'closed'.",
+   "reason": "roisin did not answer the status question; standard helpdesk statuses used to build the desk.",
+   "kind": "default"
+  },
+  {
+   "id": "D2",
+   "rule": "Address change without a new address: ask the customer for the new address and hold the ticket.",
+   "reason": "roisin did not answer; the desk cannot change an address without the new address.",
+   "kind": "default"
+  },
+  {
+   "id": "D3",
+   "rule": "Duplicate approval decisions are idempotent: record once and do not move money twice.",
+   "reason": "aoife did not answer duplicate-approval handling; needed to protect payments.",
+   "kind": "default"
+  },
+  {
+   "id": "D4",
+   "rule": "Slow payments: check payment status before retrying or re-refunding.",
+   "reason": "aoife did not answer slow-payment handling; avoids double refunds.",
+   "kind": "default"
+  },
+  {
+   "id": "D5",
+   "rule": "Whole box never arrived: treat as missing items and refund at meal prices to card; delivery fee not refunded unless stated.",
+   "reason": "aoife did not answer the whole-box case; default to the stated missing-item rule.",
+   "kind": "default"
+  },
+  {
+   "id": "D6",
+   "rule": "General team handoff channel defaults to #customer-care.",
+   "reason": "roisin did not answer the team chat channel; #accounts is only stated for refund approvals.",
+   "kind": "default"
+  },
+  {
+   "id": "D7",
+   "rule": "Pause for two weeks: pause the next two delivery weeks after the request, subject to packing cutoffs.",
+   "reason": "declan did not answer pause semantics; common subscription default.",
+   "kind": "default"
+  },
+  {
+   "id": "D8",
+   "rule": "Skip next week's box on Monday morning: means the first delivery day in the following calendar week, subject to cutoffs.",
+   "reason": "declan did not answer; default calendar-week interpretation.",
+   "kind": "default"
+  },
+  {
+   "id": "D9",
+   "rule": "Office customers follow the same refund/credit rules; office invoices go to accounts.",
+   "reason": "tomas gave no rules; aoife owns accounts and invoices.",
+   "kind": "default"
+  },
+  {
+   "id": "D10",
+   "rule": "Allergen complaint: escalate to kitchen/team for review; do not close without team.",
+   "reason": "declan stated the swap allergen rule but not complaint handling; default escalation.",
+   "kind": "default"
+  }
+ ],
+ "hand_off": [
+  "Refund approvals of \u20ac300.00 or more go to #accounts before money moves.",
+  "General team handoff channel defaults to #customer-care (confirm with roisin).",
+  "Tickets the desk cannot decide should be handed to the team; ticket status and exact channel are open.",
+  "Allergen complaints escalate to kitchen/team."
+ ],
+ "approvals": {
+  "limit": 300.0,
+  "channel": "#accounts",
+  "source": "aoife"
+ },
+ "replies": {
+  "style": "short and warm",
+  "sign_off": "The Larkspur Pantry team",
+  "source": "roisin"
+ },
+ "scheduled_jobs": [
+  {
+   "kind": "report",
+   "what": "Monday packing report for the upcoming week; contents, week and duplicate-filing behavior are open questions.",
+   "source": "declan"
+  }
+ ],
+ "open_questions": [
+  "Which ticket status should be used while waiting for the customer, and which when finished? (roisin did not answer)",
+  "Which team chat channel and ticket status should be used for general team handoff? (roisin did not answer)",
+  "Which tickets must never be closed by software without a team member seeing them? (roisin did not answer)",
+  "How do we find a customer's subscription id from their order or ticket? (roisin did not answer)",
+  "What should the desk do for an address change request with no new address? (roisin did not answer; default proposed)",
+  "What action should the desk always take for Sunday-evening tickets about Monday deliveries and subscriptions? (roisin did not answer)",
+  "For a two-week pause, which weeks are paused and from when? (declan did not answer; default proposed)",
+  "What should the Monday packing report contain, for which week, and what happens if filed twice? (declan did not answer)",
+  "What does 'skip next week's box' mean if requested on Monday morning? (declan did not answer; default proposed)",
+  "What should happen when a customer complains a meal contained a declared allergen? (declan did not answer; default escalation proposed)",
+  "What should happen if aoife rejects an approval? (aoife did not answer)",
+  "For a whole box that never arrived, do we refund the whole box including delivery, and does it need approval? (aoife did not answer; default proposed)",
+  "How should duplicate approval decisions and slow payments be handled? (aoife did not answer; defaults proposed)",
+  "What rules apply to office customers and office invoices? (tomas gave no rules)",
+  "Confirm the general team handoff channel; practice_probe has handoff_channel null.",
+  "Confirm subscription id lookup pattern; practice_probe has sub_pattern null."
+ ],
+ "version": 1
+}

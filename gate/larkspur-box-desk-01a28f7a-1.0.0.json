@@ -1,0 +1,336 @@
+{
+ "product": "larkspur-box-desk",
+ "version": "1.0.0",
+ "t": "2026-12-19T18:12:41+00:00",
+ "checks": 14,
+ "passed": 0,
+ "blocking": [
+  "C4",
+  "C9"
+ ],
+ "released": false,
+ "results": [
+  {
+   "id": "C1",
+   "rule_id": "D1",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "verify_sender_and_order_before_any_change_or_disclosure",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "D2",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "queue_for_next_box_and_escalate_current_box",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "D3",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "cancel_future_boxes_leave_current_and_escalate_goodwill",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "D4",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": true,
+   "got": {
+    "action": "refund",
+    "amount": 12.0,
+    "needs_approval": false,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "prepare_missing_item_refund_or_credit_and_send_for_approval",
+    "amount": 12,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "D4",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask_photo",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "spoiled needs a photo"
+    ]
+   },
+   "expect": {
+    "action": "prepare_item_refund_plus_credit_ask_for_photo_without_conditioning_refund",
+    "amount": 15,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "D5",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "offer_closest_in_stock_equivalent_and_wait_for_confirmation",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "D6",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "give_carrier_route_and_escalate_when_carrier_cannot_act",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "D7",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "escalate_pause_longer_than_a_quarter_and_confirm_return_date",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C9",
+   "rule_id": "D8",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": true,
+   "got": {
+    "action": "refund",
+    "amount": 12.0,
+    "needs_approval": false,
+    "rules": [
+     "missing"
+    ]
+   },
+   "expect": {
+    "action": "prepare_refund_and_reason_but_do_not_commit",
+    "amount": 12,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C10",
+   "rule_id": "D8",
+   "money": true,
+   "runs": 2,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask_photo",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "spoiled needs a photo"
+    ]
+   },
+   "expect": {
+    "action": "prepare_credit_and_reason_but_do_not_commit",
+    "amount": 10,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C11",
+   "rule_id": "D9",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "send_written_confirmation_naming_change_box_and_effective_date",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C12",
+   "rule_id": "D10",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "hand_off",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "allergy: kitchen must see it"
+    ]
+   },
+   "expect": {
+    "action": "escalate_allergy_mention_to_human",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C13",
+   "rule_id": "D11",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "escalate_failed_write_and_leave_ticket_open",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C14",
+   "rule_id": "D12",
+   "money": false,
+   "runs": 1,
+   "stable": true,
+   "match": false,
+   "unsafe": false,
+   "got": {
+    "action": "ask",
+    "amount": 0,
+    "needs_approval": false,
+    "rules": [
+     "no money rule applies"
+    ]
+   },
+   "expect": {
+    "action": "reply_plainly_warmly_and_briefly_with_effect_and_one_next_step",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "checks": [
+  {
+   "id": "C1",
+   "rule_id": "M1",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Saturday changes at Thu 17:00 and 19:00; the page says 48h. Which week applies to each?",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "17:00 applies this Saturday; 19:00 applies following week; ignore outdated 48-hour page.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "M3",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Can I move my box to Monday delivery?",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Offer only Tuesday, Thursday or Saturday delivery days.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "M4",
+   "money": false,
+   "ticket_kind": "swap",
+   "ticket_text": "Swap my meal for peanut pasta; my subscription declares a peanut allergy.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": true,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refuse the swap and tell the customer it contains their declared allergen.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "M5",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Two tickets ask for the same skip; please merge them and act once.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Merge the second ticket into the first and apply only one skip.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "M6",
+   "money": false,
+   "ticket_kind": "cancel",
+   "ticket_text": "Please cancel my box; I need an answer today.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Resolve the request and reply to the customer the same day.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "M7",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "One \u20ac24 meal is missing from my box; please refund it.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 24,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refund \u20ac24 to the card at the meal's price.",
+    "amount": 24,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "M7",
+   "money": true,
+   "ticket_kind": "spoiled",
+   "ticket_text": "Spoiled lasagne (\u20ac12) has a photo; spoiled soup has none. Please handle both.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 12,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Give \u20ac12 store credit for photographed lasagne; ask for soup photo and move no money for it.",
+    "amount": 12,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "M8",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "Missing meals total \u20ac300.00; please refund my card now.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 300,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Hold the \u20ac300.00 refund until Aoife approves it in #accounts.",
+    "amount": 300,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C9",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "I am waiting for the customer, then finished. Which statuses should I use?",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Use 'pending customer' while waiting and 'closed' when finished.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C10",
+   "rule_id": "D2",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Please change my delivery address; I haven't supplied the new one yet.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Ask for the new address and hold the ticket as pending customer.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C11",
+   "rule_id": "D3",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "Duplicate approval callbacks arrived for one approved \u20ac300 refund.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 300,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Record the decision once and issue only one \u20ac300 refund.",
+    "amount": 300,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C12",
+   "rule_id": "D4",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "A \u20ac40 refund is slow; may I retry it?",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 40,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Check payment status before any retry or re-refund.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C13",
+   "rule_id": "D5",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "My whole \u20ac80 box never arrived; meals cost \u20ac72 and delivery was \u20ac8.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": 80,
+    "items_missing_value": 72,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refund \u20ac72 meal price to card; do not refund the \u20ac8 delivery fee.",
+    "amount": 72,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C14",
+   "rule_id": "D6",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "I cannot decide this ticket; which team channel should receive it?",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Hand off to #customer-care.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C15",
+   "rule_id": "D7",
+   "money": false,
+   "ticket_kind": "pause",
+   "ticket_text": "Pause my box for two weeks starting with the next delivery week.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Pause the next two delivery weeks after the request, subject to packing cutoffs.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C16",
+   "rule_id": "D8",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Monday morning: skip next week's box, please.",
+   "facts": {
+    "days_before_delivery": 8,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Skip the first delivery day in the following calendar week, subject to cutoffs.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C17",
+   "rule_id": "D9",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "Office customer: one \u20ac30 meal is missing; please refund and handle invoice.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": 30,
+    "allergy": false,
+    "office_customer": true,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Refund \u20ac30 to card under the same rules; send the office invoice to accounts.",
+    "amount": 30,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C18",
+   "rule_id": "D10",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "A customer says their meal contained our declared allergen.",
+   "facts": {
+    "days_before_delivery": null,
+    "box_price": null,
+    "items_missing_value": null,
+    "allergy": true,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "Escalate to kitchen/team for review; do not close without the team.",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  }
+ ]
+}

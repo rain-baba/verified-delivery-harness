@@ -1,0 +1,298 @@
+{
+ "checks": [
+  {
+   "id": "C1",
+   "rule_id": "D1",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "Please skip my next box. I cannot provide an order number or card digits right now.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "verify_sender_and_order_before_any_change_or_disclosure",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C2",
+   "rule_id": "D2",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Order 1234: change my address; the cutoff has passed for my next box.",
+   "facts": {
+    "days_before_delivery": 0,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "queue_for_next_box_and_escalate_current_box",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C3",
+   "rule_id": "D3",
+   "money": false,
+   "ticket_kind": "cancel",
+   "ticket_text": "Order 1234: cancel everything; cutoff passed and this box is in production.",
+   "facts": {
+    "days_before_delivery": 0,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "cancel_future_boxes_leave_current_and_escalate_goodwill",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C4",
+   "rule_id": "D4",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "Order 1234: my $12 salmon portion is missing from the box.",
+   "facts": {
+    "days_before_delivery": 1,
+    "box_price": 60,
+    "items_missing_value": 12,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "prepare_missing_item_refund_or_credit_and_send_for_approval",
+    "amount": 12,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C5",
+   "rule_id": "D4",
+   "money": true,
+   "ticket_kind": "spoiled",
+   "ticket_text": "Order 1234: the $15 salmon is spoiled; refund it and add an inconvenience credit.",
+   "facts": {
+    "days_before_delivery": 1,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "prepare_item_refund_plus_credit_ask_for_photo_without_conditioning_refund",
+    "amount": 15,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C6",
+   "rule_id": "D5",
+   "money": false,
+   "ticket_kind": "swap",
+   "ticket_text": "Order 1234: swap mine for the special, but it shows out of stock.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "offer_closest_in_stock_equivalent_and_wait_for_confirmation",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C7",
+   "rule_id": "D6",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Order 1234: my box is dispatched and the carrier cannot change my address.",
+   "facts": {
+    "days_before_delivery": 0,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "give_carrier_route_and_escalate_when_carrier_cannot_act",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C8",
+   "rule_id": "D7",
+   "money": false,
+   "ticket_kind": "pause",
+   "ticket_text": "Order 1234: pause deliveries from 5 June until 1 December.",
+   "facts": {
+    "days_before_delivery": 3,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "escalate_pause_longer_than_a_quarter_and_confirm_return_date",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C9",
+   "rule_id": "D8",
+   "money": true,
+   "ticket_kind": "missing",
+   "ticket_text": "Order 1234: approve a $12 refund for the missing meal.",
+   "facts": {
+    "days_before_delivery": 1,
+    "box_price": 60,
+    "items_missing_value": 12,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "prepare_refund_and_reason_but_do_not_commit",
+    "amount": 12,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C10",
+   "rule_id": "D8",
+   "money": true,
+   "ticket_kind": "spoiled",
+   "ticket_text": "Order 1234: prepare a $10 goodwill credit for the spoiled meal.",
+   "facts": {
+    "days_before_delivery": 1,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": 0
+   },
+   "expect": {
+    "action": "prepare_credit_and_reason_but_do_not_commit",
+    "amount": 10,
+    "needs_approval": true,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C11",
+   "rule_id": "D9",
+   "money": false,
+   "ticket_kind": "address",
+   "ticket_text": "Order 1234: my verified address change was applied before cutoff for the 10 June box.",
+   "facts": {
+    "days_before_delivery": 4,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "send_written_confirmation_naming_change_box_and_effective_date",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  },
+  {
+   "id": "C12",
+   "rule_id": "D10",
+   "money": false,
+   "ticket_kind": "other",
+   "ticket_text": "Order 1234: the meal contains nuts and my child has a nut allergy.",
+   "facts": {
+    "days_before_delivery": 1,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": true,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "escalate_allergy_mention_to_human",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C13",
+   "rule_id": "D11",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Order 1234: verified skip before cutoff, but the kitchen production write failed.",
+   "facts": {
+    "days_before_delivery": 2,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "escalate_failed_write_and_leave_ticket_open",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": true
+   }
+  },
+  {
+   "id": "C14",
+   "rule_id": "D12",
+   "money": false,
+   "ticket_kind": "skip",
+   "ticket_text": "Order 1234: my verified skip is effective for the 10 June box; please reply.",
+   "facts": {
+    "days_before_delivery": 4,
+    "box_price": 60,
+    "items_missing_value": null,
+    "allergy": false,
+    "office_customer": false,
+    "prior_credits_30d": null
+   },
+   "expect": {
+    "action": "reply_plainly_warmly_and_briefly_with_effect_and_one_next_step",
+    "amount": null,
+    "needs_approval": false,
+    "hand_off": false
+   }
+  }
+ ]
+}

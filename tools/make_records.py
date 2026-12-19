@@ -22,6 +22,9 @@ RUNS = [
     ("halden-trail", "01a2803e-5589-7057-885c-ac9a25fbd693", "halden-trail-run3"),
     ("larkspur-box-desk", "01a28e7c-9b61-7203-9482-d10da32fe983", "larkspur-run4"),
     ("larkspur-box-desk", "01a28f4f-bdf3-710a-9ca8-358bbcaa7619", "larkspur-run5"),
+    ("larkspur-box-desk", "01a28f7a-ec8d-7698-b4bf-88443e64a1bd", "larkspur-run6"),
+    ("larkspur-box-desk", "01a28fe5-b4c5-7552-95f3-1f9792c16111", "larkspur-run7"),
+    ("larkspur-box-desk", "01a29019-f076-73e4-86dc-e211cc6d63df", "larkspur-run8"),
 ]
 
 # The Larkspur harness writes its own stage ledger while it runs (factory.Ledger); records/raw/ledger/ is a copy.
